@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script defer src="https://umami-production-daa4.up.railway.app/script.js" data-website-id="c412f3c1-880b-4977-bdd6-33e193b2e7aa"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="oeEvB4hLQBeqZbkOSB4GOCf_H9AUBiQKHC-dlHLYaaA">
+<title>Who draws the lines? Same 2024 votes, new seat lines — DataChutney</title>
+<meta name="description" content="The delimitation debate is about how many seats each state gets. We redrew India's seats with the real 2024 votes: new lines alone take the NDA from 291 seats to 342.">
+<meta name="author" content="DataChutney">
+<link rel="canonical" href="https://datachutney.io/who-draws-the-lines/">
+<meta property="og:title" content="Who draws the lines?">
+<meta property="og:description" content="Same 2024 votes. New seat lines. The NDA goes from 291 seats to 342, and the BJP alone gets a majority. Every map follows the law as written.">
+<meta property="og:url" content="https://datachutney.io/who-draws-the-lines/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://datachutney.io/who-draws-the-lines/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Who draws the lines?">
+<meta name="twitter:description" content="Same 2024 votes. New seat lines. The NDA goes from 291 seats to 342.">
+<meta name="twitter:image" content="https://datachutney.io/who-draws-the-lines/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Who draws the lines?",
+ "description":"A simulation with India's real 2024 Lok Sabha votes shows how redrawing seat lines alone can change the result.",
+ "url":"https://datachutney.io/who-draws-the-lines/","datePublished":"2026-11-28","dateModified":"2026-11-28",
+ "image":"https://datachutney.io/who-draws-the-lines/og-image.png",
+ "publisher":{"@type":"Organization","name":"DataChutney","url":"https://datachutney.io"},
+ "author":{"@type":"Organization","name":"DataChutney"},
+ "keywords":["delimitation","gerrymandering","Lok Sabha","Delimitation Commission","2024 election","India"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f3ec; --card:#f0ebe2; --ink:#1a1a2e; --ink2:#4a4a5a; --mute:#6b6b7b; --rule:#d4cfc5; --accent:#b8860b;
+  --bjp:#d8702f; --ally:#c9a640; --india:#3f6fb5; --other:#8e7a96;
+  --bjpL:#f2c9a9; --indiaL:#bccdea; --land:#e6e0d4;
+  --g:#2f8f6f; --p:#8458b3; --ok:#2f7d5b;
+  --serif:"Playfair Display",Georgia,serif; --body:"Source Serif 4",Georgia,serif; --mono:"JetBrains Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{font-size:17px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.bar-top{max-width:1040px;margin:0 auto;padding:1.4rem 1.5rem 0;display:flex;justify-content:space-between;align-items:baseline}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.25rem;text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+.bar-top .home{font-family:var(--mono);font-size:.72rem;color:var(--mute);text-decoration:none}
+
+.col{max-width:680px;margin:0 auto;padding:0 1.5rem}
+.wide{max-width:1000px;margin:2.2rem auto;padding:0 1.5rem}
+
+header.lede{padding-top:3.5rem;padding-bottom:1rem}
+.kicker{font-family:var(--mono);font-size:.72rem;color:var(--accent);margin:0 0 1rem}
+h1{font-family:var(--serif);font-size:3.4rem;line-height:1.04;letter-spacing:-.02em;margin:0 0 1.1rem;font-weight:700}
+.dek{font-size:1.28rem;line-height:1.55;color:var(--ink2);margin:0 0 1.4rem;font-weight:300}
+.byline{font-family:var(--mono);font-size:.72rem;color:var(--mute);border-top:1px solid var(--rule);padding-top:.8rem}
+
+.short{background:var(--card);border-left:3px solid var(--accent);padding:1.1rem 1.3rem;margin:2rem 0 1rem}
+.short h2{font-family:var(--mono);font-size:.75rem;font-weight:500;margin:0 0 .5rem;color:var(--mute)}
+.short ul{margin:0;padding-left:1.1rem}
+.short li{margin:.35rem 0}
+
+h2.sec{font-family:var(--serif);font-size:2rem;line-height:1.15;letter-spacing:-.01em;margin:3.6rem 0 1rem;font-weight:700}
+h2.sec small{display:block;font-family:var(--mono);font-size:.7rem;font-weight:400;color:var(--accent);letter-spacing:0;margin-bottom:.5rem}
+p{margin:0 0 1.1rem}
+.col p,.col li{font-size:1.06rem}
+sup a{font-family:var(--mono);font-size:.68rem;text-decoration:none;color:var(--accent);padding:0 1px}
+.pull{font-family:var(--serif);font-size:1.5rem;line-height:1.35;margin:2rem 0;padding:0 0 0 1.2rem;border-left:3px solid var(--ink)}
+
+/* fact box */
+.facts{border:1px solid var(--rule);margin:1.6rem 0;background:#fbf9f4}
+.facts h3{font-family:var(--mono);font-size:.72rem;font-weight:500;color:var(--mute);margin:0;padding:.7rem 1rem;border-bottom:1px solid var(--rule)}
+.facts dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.facts dt,.facts dd{margin:0;padding:.6rem 1rem;border-bottom:1px solid #e8e2d6;font-size:1rem;line-height:1.45}
+.facts dt{color:var(--ink2)}
+.facts dd{font-weight:600}
+.facts .hl{background:#fff3d6}
+.facts p{font-family:var(--mono);font-size:.68rem;color:var(--mute);margin:0;padding:.6rem 1rem}
+
+/* figures */
+figure{margin:0}
+.figtitle{font-family:var(--serif);font-size:1.35rem;line-height:1.25;margin:0 0 .3rem;font-weight:700}
+.figsub{font-size:.95rem;color:var(--mute);margin:0 0 1rem}
+figcaption{font-family:var(--mono);font-size:.68rem;color:var(--mute);margin-top:.8rem;line-height:1.6}
+.panel{background:#fffdf8;border:1px solid var(--rule);padding:1.4rem 1.5rem}
+
+/* toy */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:start}
+.maps3{display:flex;flex-direction:column;gap:.5rem;margin:0 0 1rem}
+.maps3 button{font:inherit;font-size:1rem;border:1.5px solid var(--rule);background:#fff;padding:.6rem .9rem;cursor:pointer;text-align:left;display:flex;justify-content:space-between;gap:.6rem;font-weight:600;color:var(--ink)}
+.maps3 button span{font-weight:400;color:var(--mute)}
+.maps3 button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.maps3 button[aria-pressed="true"] span{color:#cfcfdc}
+.tally{font-family:var(--serif);font-size:2rem;font-weight:700;margin:0 0 .2rem;line-height:1.2}
+.why{font-size:1rem;line-height:1.5;margin:0 0 .8rem;min-height:4.5em}
+.okline{font-size:.92rem;color:var(--ok);margin:0}
+#toy{width:100%;max-width:340px;display:block;margin:0 auto}
+#toy .bg{transition:fill .35s}
+@media (prefers-reduced-motion:reduce){#toy .bg{transition:none}}
+.toyleg{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;font-size:.85rem;color:var(--mute);margin-top:.6rem}
+.toyleg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.toyleg b{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px;background:linear-gradient(90deg,#cfe9dd 50%,#e3d5f1 50%)}
+
+/* charts */
+svg text{font-family:var(--mono)}
+.chart{width:100%;display:block;overflow:visible}
+.key{display:flex;flex-wrap:wrap;gap:1.2rem;font-size:.85rem;color:var(--ink2);margin:.2rem 0 .8rem}
+.key i{display:inline-block;vertical-align:-2px;margin-right:6px}
+.key .band{width:26px;height:12px;background:#d9d1c2}
+.key .o{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.key .f{width:12px;height:12px;border-radius:50%;background:var(--bjp)}
+
+/* example */
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.ex h4{font-family:var(--mono);font-size:.75rem;font-weight:500;margin:0 0 .4rem;color:var(--ink2)}
+.ex svg{width:100%;height:auto;display:block;background:#fffdf8;border:1px solid var(--rule)}
+.ex svg path{vector-effect:non-scaling-stroke}
+.ex svg text{paint-order:stroke;stroke:#fffdf8;stroke-width:3px;stroke-linejoin:round;font-size:11px}
+.res{font-family:var(--serif);font-size:1.15rem;font-weight:700;margin:.5rem 0 0}
+.ledger{margin:1.4rem 0 0;border-top:2px solid var(--ink)}
+.ledger .row{display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;gap:.8rem;padding:.7rem 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.ledger .op{font-family:var(--mono);font-size:1.1rem;font-weight:500;text-align:center}
+.ledger .what b{display:block;font-size:1.02rem}
+.ledger .what span{font-size:.9rem;color:var(--mute)}
+.ledger .num{font-family:var(--mono);font-size:.95rem;font-weight:500;white-space:nowrap;text-align:right}
+.ledger .total{border-bottom:2px solid var(--ink)}
+.ledger .total .what b{font-size:1.1rem}
+.n-bjp{color:#b4561c}.n-ind{color:var(--india)}
+
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.6rem 0 0}
+.cta a{font-family:var(--mono);font-size:.82rem;text-decoration:none;border:1.5px solid var(--ink);padding:.7rem 1rem;color:var(--ink);background:#fff}
+.cta a.main{background:var(--ink);color:#fff}
+
+/* rules */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.rules h3{font-family:var(--serif);font-size:1.2rem;margin:0 0 .2rem}
+.rules .sub{font-size:.9rem;color:var(--mute);margin:0 0 .6rem}
+.rules ul{list-style:none;margin:0;padding:0}
+.rules li{display:grid;grid-template-columns:1.8rem 1fr;gap:.5rem;padding:.6rem 0;border-top:1px solid var(--rule);font-size:.95rem;line-height:1.45}
+.rules li b{display:block}
+.rules li span{color:var(--mute)}
+.ic{font-family:var(--mono);font-weight:500;width:1.5rem;height:1.5rem;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:.8rem}
+.ic.ok{background:var(--ok)}.ic.part{background:#a8741a}.ic.no{background:#8a8a96}.ic.add{background:var(--ink)}
+blockquote{margin:1.4rem 0;padding:.2rem 0 .2rem 1.2rem;border-left:3px solid var(--rule);font-style:italic;color:var(--ink2)}
+blockquote cite{display:block;font-style:normal;font-family:var(--mono);font-size:.7rem;color:var(--mute);margin-top:.4rem}
+
+.asks{list-style:none;padding:0;margin:1rem 0 1.4rem;counter-reset:a}
+.asks li{border-top:1px solid var(--rule);padding:.8rem 0 .8rem 0}
+.asks li b{display:block;font-family:var(--serif);font-size:1.12rem}
+
+details.method{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:3rem 0 0}
+details.method summary{cursor:pointer;padding:1rem 0;font-family:var(--serif);font-size:1.3rem;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+details.method summary::-webkit-details-marker{display:none}
+details.method summary::after{content:"+";font-family:var(--mono);font-weight:400;color:var(--mute)}
+details.method[open] summary::after{content:"–"}
+details.method li{font-size:.95rem;margin:.4rem 0}
+.sources{font-size:.85rem;line-height:1.6;color:var(--ink2);padding-left:1.4rem}
+.sources li{margin:.3rem 0}
+.related{border:1px solid var(--rule);padding:1rem 1.2rem;margin:2.4rem 0;display:block;text-decoration:none;background:#fbf9f4}
+.related small{font-family:var(--mono);font-size:.68rem;color:var(--mute);display:block}
+.related b{font-family:var(--serif);font-size:1.15rem}
+footer{max-width:680px;margin:3rem auto 0;padding:2rem 1.5rem 4rem;border-top:1px solid var(--rule);text-align:center;font-family:var(--mono);font-size:.68rem;color:var(--mute)}
+
+@media (max-width:760px){
+  html{font-size:16px}
+  h1{font-size:2.5rem}
+  .demo,.ex,.rules{grid-template-columns:1fr}
+  .facts dl{grid-template-columns:1fr}
+  .facts dt{border-bottom:0;padding-bottom:0}
+  .panel{padding:1rem}
+  .ledger .row{grid-template-columns:1.6rem minmax(0,1fr)}
+  .ledger .num{grid-column:2;text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="bar-top"><a class="brand" href="/">Data<span>Chutney</span></a><a class="home" href="/">All stories</a></div>
+
+<header class="col lede">
+  <p class="kicker">Delimitation · Interactive</p>
+  <h1>Who draws the lines?</h1>
+  <p class="dek">The delimitation debate is about how many seats each state gets. A bigger question gets less attention: where the lines go inside each state. We redrew India's map with the real 2024 votes to see how much that matters.</p>
+  <div class="byline">DataChutney · 28 November 2026 · 8 minute read</div>
+
+  <aside class="short" aria-label="In short">
+    <h2>In short</h2>
+    <ul id="short">
+      <li>Same 2024 votes, new lines: the NDA goes from <b>291 seats to 342</b>.</li>
+      <li>With lines drawn for it, the BJP alone gets <b>296 seats</b>. That is a majority without any partner.</li>
+      <li>Every new map follows the rules in the law, as far as we can check.</li>
+      <li>Maps drawn without looking at votes give the NDA 291 to 304 seats. The extra seats come from how the lines are drawn.</li>
+    </ul>
+  </aside>
+</header>
+
+<main>
+<section class="col" id="news">
+  <h2 class="sec"><small>1 · The news</small>What Parliament is about to decide</h2>
+  <p>On Monday, 30 November, the Lok Sabha meets for a special sitting. News reports say the government will bring back its delimitation bill.<sup><a href="#s1">1</a></sup></p>
+  <p>Delimitation means drawing the lines of election seats again. India last did it in 2008, with the 2001 census.</p>
+  <p>The first try failed in April. The bill got 298 votes. It needed 352, which is two-thirds of the members who voted.<sup><a href="#s2">2</a></sup> Most of the fight was about states. Southern states feared that they would lose seats to northern states, because their population grew more slowly.</p>
+  <p>If the reports are correct, the new version answers that fear. Every state gets about 50% more seats, and each state's share stays the same until 2051.<sup><a href="#s1">1</a></sup></p>
+
+  <div class="facts">
+    <h3>The new bill, as reported</h3>
+    <dl>
+      <dt>Lok Sabha seats</dt><dd>543 → about 815</dd>
+      <dt>Each state's share of seats</dt><dd>Stays the same until 2051</dd>
+      <dt>Seats for women</dt><dd>One in three</dd>
+      <dt class="hl">The lines inside each state</dt><dd class="hl">A Delimitation Commission draws every seat again</dd>
+    </dl>
+    <p>Reported by news outlets on 27 November. The government has not published the text.</p>
+  </div>
+
+  <p>The last line in that box gets the least attention. It may matter the most. When the seats in a state are drawn again, the people who draw them can change who wins. They do not need to change a single vote.</p>
+</section>
+
+<section class="wide" id="toy-sec">
+  <div class="col" style="padding:0">
+    <h2 class="sec"><small>2 · The idea</small>How lines can pick the winner</h2>
+    <p>Here is a small state with 25 MLA seats. Green won 15 of them. Purple won 10. The state must make 5 MP seats, each with 5 MLA seats. Pick a map.</p>
+  </div>
+  <div class="panel demo">
+    <div>
+      <div class="maps3" role="group" aria-label="Pick a map">
+        <button data-m="0" aria-pressed="true">Map A <span>straight lines</span></button>
+        <button data-m="1" aria-pressed="false">Map B <span>drawn to help Green</span></button>
+        <button data-m="2" aria-pressed="false">Map C <span>drawn to help Purple</span></button>
+      </div>
+      <p class="tally" id="tally" aria-live="polite"></p>
+      <p class="why" id="why"></p>
+      <p class="okline">✓ All three maps follow the same rules: every MP seat has 5 MLA seats, and every MP seat is one piece.</p>
+    </div>
+    <div>
+      <svg id="toy" viewBox="0 0 320 320" role="img" aria-label="25 MLA seats grouped into 5 MP seats"></svg>
+      <div class="toyleg"><span><i style="background:var(--g)"></i>Green won this MLA seat</span><span><i style="background:var(--p)"></i>Purple won it</span><span><b></b>Shade: who wins the MP seat</span></div>
+    </div>
+  </div>
+  <div class="col" style="padding:0;margin-top:1.6rem">
+    <p>This is called <b>gerrymandering</b>. It works in two ways. You can <b>split</b> the other side's voters across many seats, so they lose everywhere (Map B). Or you can <b>pack</b> them into a few seats, so they win those by a lot and waste their votes (Map C).</p>
+    <p>All three maps pass the simple rules. That is the problem. Simple rules do not stop it.</p>
+  </div>
+</section>
+
+<section class="col" id="india">
+  <h2 class="sec"><small>3 · India</small>We tried it with India's real votes</h2>
+  <p>We took the 2024 Lok Sabha votes from each of India's MLA seats. We did not change any vote. We kept 543 MP seats, and each state kept its number of seats. Then a computer drew MP seats in two ways:</p>
+  <ul>
+    <li><b>Fair maps.</b> The computer drew 112,000 maps without looking at any votes.</li>
+    <li><b>Drawn maps.</b> The computer looked at the votes and searched for lines that help one side. It followed the same rules.</li>
+  </ul>
+</section>
+
+<figure class="wide" id="fig-national">
+  <div class="panel">
+    <p class="figtitle" id="natTitle">Fair maps give the NDA about 297 seats. A map drawn for it gives 342.</p>
+    <p class="figsub">Seats won with the same 2024 votes. 272 seats is a majority.</p>
+    <div class="key"><span><i class="band"></i>Fair maps (90 in 100 fall here)</span><span><i class="o"></i>Today's lines</span><span><i class="f"></i>Lines drawn to help</span></div>
+    <svg class="chart" id="natChart" role="img" aria-label="Seats under today's lines, fair maps and drawn maps"></svg>
+  </div>
+  <figcaption>Fair maps: 5th to 95th percentile of 112,000 maps drawn without votes. "BJP alone" uses a separate map drawn to help the BJP. Votes from voting machines only, so today's totals (291 and 239) are 2 and 1 lower than the declared result.</figcaption>
+</figure>
+
+<section class="col">
+  <p>In 2024 the BJP won 240 seats. It needed partners, like the TDP and the JD(U), to form the government. With lines drawn for the BJP, the same votes give it 296 seats. That is a majority of its own.</p>
+  <p class="pull">Same voters. Same votes. A different government.</p>
+  <p>These are the best maps our computer found. A real commission has more freedom than our computer had, so it could do more. It could also choose to do much less.</p>
+</section>
+
+<section class="col" id="states">
+  <h2 class="sec"><small>4 · States</small>Where the extra seats come from</h2>
+  <p id="stateLead">The extra seats come from big states where the race was close. In Uttar Pradesh the NDA goes from 36 seats to 47. In Maharashtra it goes from 16 to 25.</p>
+</section>
+<figure class="wide" id="fig-states">
+  <div class="panel">
+    <p class="figtitle">NDA seats, compared with today's lines</p>
+    <p class="figsub" id="stateSub">The grey bar shows what fair maps give. The orange dot shows the drawn map.</p>
+    <svg class="chart" id="stateChart" role="img" aria-label="NDA seat change by state"></svg>
+  </div>
+  <figcaption id="stateCap"></figcaption>
+</figure>
+<section class="col">
+  <p>Where one side is very weak, lines cannot help it. The NDA won no seat in Tamil Nadu in 2024. With new lines, it still wins none. Lines can only rearrange the votes a party already has.</p>
+</section>
+
+<section class="col" id="seat">
+  <h2 class="sec"><small>5 · One seat</small>Faizabad: move two MLA seats, change the MP</h2>
+  <p>Faizabad, the seat that includes Ayodhya, was one of the big surprises of 2024. The Samajwadi Party won it. To flip it, the computer moved only two MLA seats.</p>
+</section>
+<figure class="wide" id="fig-seat">
+  <div class="panel">
+    <div class="ex">
+      <div><h4>Today's lines</h4><svg id="exL" role="img" aria-label="Faizabad with today's lines"></svg><p class="res" id="resL"></p></div>
+      <div><h4>New lines</h4><svg id="exR" role="img" aria-label="Faizabad with new lines"></svg><p class="res" id="resR"></p></div>
+    </div>
+    <div class="key" style="margin-top:.9rem"><span><i style="width:14px;height:14px;background:var(--bjpL)"></i>NDA ahead in this MLA seat</span><span><i style="width:14px;height:14px;background:var(--indiaL)"></i>INDIA ahead</span><span><i style="width:14px;height:14px;background:repeating-linear-gradient(45deg,#fff 0 3px,#555 3px 5px)"></i>MLA seat that moves</span><span><i style="width:16px;height:0;border-top:3px solid var(--ink);vertical-align:3px"></i>Faizabad MP seat</span></div>
+    <div class="ledger" id="ledger"></div>
+  </div>
+</figure>
+<section class="col">
+  <p>No one changed their vote. One MLA seat went out, one came in, and the winner changed. The Ayodhya MLA seat itself, where the BJP was ahead, moved to a neighbouring seat that the SP wins anyway.</p>
+  <p id="flipCount">This happens across the country. In the drawn map, many seats change in the same way: a few MLA seats move, and the result flips.</p>
+  <div class="cta">
+    <a class="main" href="explorer/">Explore every state and seat →</a>
+    <a href="explorer/#seat=UTTAR%20PRADESH%7CFaizabad">See Faizabad in the explorer</a>
+  </div>
+</section>
+
+<section class="col" id="rules">
+  <h2 class="sec"><small>6 · The rules</small>Is this allowed?</h2>
+  <p>As far as we can check, yes. The law asks for a few things. Our maps meet the ones we can test. The 2002 law says:</p>
+  <blockquote>“All constituencies shall, as far as practicable, be geographically compact areas, and in delimiting them regard shall be had to physical features, existing boundaries of administrative units, facilities of communication and public convenience.”<cite>Delimitation Act, 2002, Section 9(1)(a)</cite></blockquote>
+  <p>No rule asks whether a map is fair to how people voted.</p>
+</section>
+<div class="wide">
+  <div class="panel rules">
+    <div>
+      <h3>Rules from the law</h3>
+      <p class="sub">Our maps follow these, as far as our data allows.</p>
+      <ul>
+        <li><span class="ic ok">✓</span><div><b>Each seat is one piece of land.</b><span>Seat borders are no more uneven than in 95 of 100 fair maps.</span></div></li>
+        <li><span class="ic ok">✓</span><div><b>Seats follow district borders.</b><span>On average, a seat does not cross more districts than it does today.</span></div></li>
+        <li><span class="ic part">≈</span><div><b>Seats have about the same number of voters.</b><span>No new seat is more uneven than the most uneven seat in that state today.</span></div></li>
+        <li><span class="ic no">–</span><div><b>Rivers, hills, roads and transport.</b><span>We cannot check these. A real commission decides them itself.</span></div></li>
+        <li><span class="ic no">–</span><div><b>Seats kept for SC and ST candidates.</b><span>We did not choose these. It is a separate power of the commission.</span></div></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Extra rules we added</h3>
+      <p class="sub">The law does not ask for these. They make our test harder, not easier.</p>
+      <ul>
+        <li><span class="ic add">+</span><div><b>MLA seats do not change.</b><span>We only put the same MLA seats into different MP seats. A real commission redraws MLA seats too.</span></div></li>
+        <li><span class="ic add">+</span><div><b>Each MP seat keeps its number of MLA seats.</b><span>Every MP seat in Karnataka still has 8.</span></div></li>
+        <li><span class="ic add">+</span><div><b>543 seats, as today.</b><span>The new bill adds about 270 seats. More new seats means more new lines to draw.</span></div></li>
+        <li><span class="ic add">+</span><div><b>People vote as they did in 2024.</b><span>Every MLA seat keeps its real votes.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<section class="col" id="who">
+  <h2 class="sec"><small>7 · The check</small>Who draws, and who checks</h2>
+  <p>India has drawn its seats again four times, with commissions set up in 1952, 1963, 1973 and 2002. Each time, a Delimitation Commission did the work, and its orders became law.</p>
+  <p>In the April bill, the Union government chose the chair: a serving or retired Supreme Court judge. The other members were the Chief Election Commissioner and the state election commissioner. MPs and MLAs could advise, but they could not vote.<sup><a href="#s3">3</a></sup> The new bill's text is not public yet.</p>
+  <p>Courts can rarely question the final orders. In 2024 the Supreme Court said that it can step in only when an order is clearly arbitrary or against the Constitution.<sup><a href="#s4">4</a></sup></p>
+  <p>We do not say that the commission will draw unfair lines. We say that the rules, as written, would not stop it. And today, no one has to check.</p>
+  <p>This is not about one party. Whoever holds power when the lines are drawn holds the pen. The lines then stay for a long time. The last ones were drawn in 2008 and are still in use.</p>
+
+  <h2 class="sec"><small>8 · What would help</small>How to keep the lines fair</h2>
+  <ul class="asks">
+    <li><b>Publish the draft maps and the data.</b>Anyone should be able to test them, as we did here.</li>
+    <li><b>Test every draft against fair maps.</b>Draw thousands of maps without votes. If a state's result is far outside that range, the commission must explain why.</li>
+    <li><b>Write clear rules into the law.</b>How compact must a seat be? How many districts can it cross? Words like “as far as practicable” are not enough.</li>
+    <li><b>Give the opposition a say in who draws.</b>A commission that both sides trust is harder to doubt.</li>
+    <li><b>Let courts review a map that fails these tests.</b></li>
+  </ul>
+  <p>These checks protect every party. The party that draws the lines this time may not hold the pen next time.</p>
+
+  <a class="related" href="/delimitation-bill-explainer/"><small>Related story</small><b>How seats are shared between states: the 131st Amendment simulator</b></a>
+
+  <details class="method">
+    <summary>How we did this</summary>
+    <ul>
+      <li><b>Votes.</b> Election Commission of India, 2024 Lok Sabha results for each MLA seat, from voting machines. Postal votes cannot be split by MLA seat, so they are left out. Parties are grouped into the alliance they were part of in each state in 2024.</li>
+      <li><b>Maps.</b> MLA seat boundaries from public map files, checked against the 2024 MLA seat list. 14 MP seats had no reliable map data. They keep their 2024 result. A few more seats are kept fixed where the map data could not show how they connect.</li>
+      <li><b>Fair maps.</b> 112,000 state maps drawn by a standard method (ReCom) that never sees votes. It follows the same seat size and one-piece rules. The fair range on this page is the middle 90%. It does not include our district rule.</li>
+      <li><b>Drawn maps.</b> A computer search that tries many changes and keeps the ones that help one side, within all the rules. It is the best result found, not the best result possible. The NDA map and the BJP map are separate maps.</li>
+      <li><b>District borders.</b> We count how many districts each seat crosses, using district boundaries from public files. In each state, the new map's average cannot be higher than today's.</li>
+      <li><b>Names.</b> A new MP seat takes the name of the old seat that gives it the most voters.</li>
+      <li><b>Not a forecast.</b> People do not vote the same way in every election. This test shows what lines can do with one set of votes. It does not say what will happen in 2029.</li>
+    </ul>
+  </details>
+
+  <h3 style="font-family:var(--mono);font-size:.75rem;font-weight:500;color:var(--mute);margin:2rem 0 .5rem">Sources</h3>
+  <ol class="sources">
+    <li id="s1">NewsGram, <a href="https://www.newsgram.com/parliament/2026/11/27/cabinet-revised-delimitation-bill-special-session">“Cabinet approves revised delimitation bill ahead of Parliament special session”</a>, 27 Nov 2026; Outlook, <a href="https://www.outlookindia.com/national/parliament-winter-session-likely-in-first-week-of-december-as-delimitation-bill-faces-numbers-test">“Delimitation bill faces numbers test”</a>, 15 Nov 2026. Both based on media reports; no official text yet.</li>
+    <li id="s2">Lok Sabha division on the Constitution (131st Amendment) Bill, 17 Apr 2026: 298 ayes, 230 noes. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2253254&amp;lang=1&amp;reg=3">PIB session summary</a>; <a href="https://prsindia.org/billtrack/the-constitution-131st-amendment-bill-2026">PRS bill page</a>.</li>
+    <li id="s3"><a href="https://sansad.in/getFile/BillsTexts/LSBillTexts/Asintroduced/AS%20INTRO%20THE%20DELIMITATION416202611944PM.pdf?source=legislation">The Delimitation Bill, 2026 (Bill 108), as introduced</a>, 16 Apr 2026.</li>
+    <li id="s4"><a href="https://api.sci.gov.in/supremecourt/2012/33795/33795_2012_4_10_53780_Judgement_23-Jul-2024.pdf"><i>Kishorchandra Chhanganlal Rathod v. Union of India</i></a>, Supreme Court, 23 Jul 2024. See also Article 329(a) of the Constitution.</li>
+  </ol>
+</section>
+</main>
+<footer>DataChutney · Insights through AI and data · Independent and non-partisan</footer>
+
+<script src="story-data.js"></script>
+<script>
+(() => {
+const S = window.STORY, NS = "http://www.w3.org/2000/svg";
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, x, y, s, a = {}) => { const t = el("text", {x, y, ...a}, p); t.textContent = s; return t; };
+const fmt = n => Math.abs(n).toLocaleString("en-IN");
+const N = S.national;
+
+// ---- numbers in prose ----
+document.getElementById("natTitle").textContent = `Fair maps give the NDA about ${N.NDA.mid} seats. A map drawn for it gives ${N.NDA.nda_map}.`;
+document.getElementById("short").innerHTML = `
+  <li>Same 2024 votes, new lines: the NDA goes from <b>${N.NDA.today} seats to ${N.NDA.nda_map}</b>.</li>
+  <li>With lines drawn for it, the BJP alone gets <b>${N.BJP.bjp_map} seats</b>. That is a majority without any partner.</li>
+  <li>Every new map follows the rules in the law, as far as we can check.</li>
+  <li>Maps drawn without looking at votes give the NDA ${N.NDA.lo} to ${N.NDA.hi} seats. The extra seats come from how the lines are drawn.</li>`;
+document.getElementById("flipCount").textContent = `This is not one odd seat. In the drawn map, ${S.seats - S.flips} of ${S.seats} seats keep exactly the same MLA seats. The other ${S.flips} change shape. Most change only a little, but enough to move ${N.NDA.nda_map - N.NDA.today} seats to the NDA.`;
+
+// ---- national chart ----
+function natChart() {
+  const svg = document.getElementById("natChart"); svg.textContent = "";
+  const W = Math.max(320, Math.min(900, svg.parentElement.clientWidth)), sm = W < 600, rowH = 74, top = 26, H = top + rowH * 2 + 36, lx = sm ? 78 : 120, rx = W - (sm ? 44 : 30);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const lo = 220, hi = 360, X = v => lx + (v - lo) / (hi - lo) * (rx - lx);
+  for (let v = lo; v <= hi; v += sm ? 40 : 20) { el("line", {x1: X(v), x2: X(v), y1: top - 6, y2: H - 30, stroke: "#e8e2d6"}, svg); txt(svg, X(v), H - 10, v, {"text-anchor": "middle", "font-size": 12, fill: "#6b6b7b"}); }
+  el("line", {x1: X(272), x2: X(272), y1: top - 14, y2: H - 30, stroke: "#1a1a2e", "stroke-width": 2, "stroke-dasharray": "4 3"}, svg);
+  txt(svg, X(272) + 6, top - 4, "272: majority", {"font-size": 12, fill: "#1a1a2e"});
+  [["NDA", N.NDA, N.NDA.nda_map], ["BJP alone", N.BJP, N.BJP.bjp_map]].forEach(([name, d, drawn], r) => {
+    const y = top + 26 + r * rowH;
+    txt(svg, 0, y + 5, name, {"font-size": sm ? 12 : 15, "font-weight": 500, fill: "#1a1a2e"});
+    el("rect", {x: X(d.lo), y: y - 11, width: X(d.hi) - X(d.lo), height: 22, fill: "#d9d1c2"}, svg);
+    el("line", {x1: X(d.today), x2: X(drawn), y1: y, y2: y, stroke: "#d8702f", "stroke-width": 2}, svg);
+    el("circle", {cx: X(d.today), cy: y, r: 8, fill: "#fff", stroke: "#1a1a2e", "stroke-width": 2.5}, svg);
+    el("circle", {cx: X(drawn), cy: y, r: 10, fill: "#d8702f"}, svg);
+    txt(svg, X(d.today) - 14, y + 5, d.today, {"text-anchor": "end", "font-size": 14, fill: "#1a1a2e"});
+    txt(svg, X(drawn) + 16, y + 6, drawn, {"font-size": 20, "font-weight": 500, fill: "#b4561c"});
+    txt(svg, (X(d.lo) + X(d.hi)) / 2, y + 28, `fair ${d.lo}–${d.hi}`, {"text-anchor": "middle", "font-size": 11, fill: "#6b6b7b"});
+  });
+}
+
+// ---- state chart ----
+function stateChart() {
+  const rows = S.states.filter(r => r.drawn - r.today >= 2);
+  const rest = S.states.filter(r => r.drawn - r.today === 1);
+  const svg = document.getElementById("stateChart"); svg.textContent = "";
+  const W = Math.max(320, Math.min(900, svg.parentElement.clientWidth)), sm = W < 600, rh = sm ? 30 : 34, top = 30, lx = sm ? 148 : 190, rx = W - (sm ? 40 : 70), H = top + rh * rows.length + 30;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const lo = -6, hi = 12, X = v => lx + (v - lo) / (hi - lo) * (rx - lx);
+  for (let v = lo; v <= hi; v += sm ? 4 : 2) { el("line", {x1: X(v), x2: X(v), y1: top - 8, y2: H - 24, stroke: v === 0 ? "#1a1a2e" : "#e8e2d6", "stroke-width": v === 0 ? 1.5 : 1}, svg);
+    txt(svg, X(v), H - 6, v > 0 ? "+" + v : v, {"text-anchor": "middle", "font-size": 12, fill: "#6b6b7b"}); }
+  txt(svg, X(0), top - 14, "today's lines", {"text-anchor": "middle", "font-size": 11, fill: "#1a1a2e"});
+  let outside = 0, withRange = 0;
+  rows.forEach((r, k) => {
+    const y = top + rh * k + rh / 2, g = r.drawn - r.today;
+    const name = r.name.replace(/\b\w+/g, w => w[0] + w.slice(1).toLowerCase()).replace("Uttarkhand", "Uttarakhand");
+    txt(svg, 0, y + 5, name, {"font-size": sm ? 11.5 : 14, fill: "#1a1a2e"});
+    txt(svg, lx - (sm ? 6 : 12), y + 5, `${r.today}→${r.drawn}`, {"text-anchor": "end", "font-size": sm ? 10.5 : 12, fill: "#6b6b7b"});
+    if (r.lo !== undefined) { withRange++; if (r.drawn > r.hi) outside++;
+      el("rect", {x: X(r.lo - r.today), y: y - 8, width: Math.max(3, X(r.hi - r.today) - X(r.lo - r.today)), height: 16, fill: "#d9d1c2"}, svg); }
+    el("line", {x1: X(0), x2: X(g), y1: y, y2: y, stroke: "#d8702f", "stroke-width": 2}, svg);
+    el("circle", {cx: X(g), cy: y, r: 7, fill: "#d8702f"}, svg);
+    txt(svg, X(g) + 10, y + 5, "+" + g, {"font-size": sm ? 12 : 14, "font-weight": 500, fill: "#b4561c"});
+  });
+  document.getElementById("stateSub").textContent = `The grey bar shows what fair maps give. The orange dot shows the drawn map. In ${outside} of these ${withRange} states, the drawn map gives the NDA more seats than 95 in 100 fair maps.`;
+  document.getElementById("stateCap").textContent = `States where the drawn map adds 2 or more NDA seats. ${rest.length} more states add 1 seat each. Numbers after each name: NDA seats with today's lines → with drawn lines.`;
+}
+natChart(); stateChart();
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { natChart(); stateChart(); }, 150); });
+
+// ---- Faizabad example ----
+{
+  const E = S.example, A = E.acs, today = new Set(E.today.m), neu = new Set(E.new.m);
+  const moved = new Set([...E.out, ...E.in]);
+  const b = E.box, padx = (b[2] - b[0]) * .04, pady = (b[3] - b[1]) * .04;
+  // frame on the involved MLA seats, with some room around
+  const inv = [...new Set([...E.today.m, ...E.new.m])];
+  const ib = [1e9, 1e9, -1e9, -1e9]; inv.forEach(i => { const c = A[i].c; ib[0] = Math.min(ib[0], c[0]); ib[1] = Math.min(ib[1], c[1]); ib[2] = Math.max(ib[2], c[0]); ib[3] = Math.max(ib[3], c[1]); });
+  const cx = (ib[0] + ib[2]) / 2, cy = (ib[1] + ib[3]) / 2, span = Math.max(ib[2] - ib[0], ib[3] - ib[1]) * 1.75;
+  const vb = [cx - span / 2, cy - span / 2 * .85, span, span * .85];
+  const lead = i => A[i].nda - A[i].india;
+  function draw(svgId, side) {
+    const svg = document.getElementById(svgId); svg.setAttribute("viewBox", vb.join(" "));
+    const defs = el("defs", {}, svg), pat = el("pattern", {id: "st" + side, patternUnits: "userSpaceOnUse", width: span / 90, height: span / 90, patternTransform: "rotate(45)"}, defs);
+    el("rect", {width: span / 220, height: span / 90, fill: "#1a1a2e", "fill-opacity": .55}, pat);
+    E.ctx.forEach(p => el("path", {d: p, fill: "#efeae0", stroke: "#fff", "stroke-width": .6}, svg));
+    const mine = side === "L" ? today : neu;
+    for (const i in A) { const a = A[i], inv = today.has(+i) || neu.has(+i);
+      el("path", {d: a.p, fill: inv ? (lead(i) > 0 ? "#f2c9a9" : "#bccdea") : "#e6e0d4", stroke: "#fff", "stroke-width": .8}, svg);
+      if (moved.has(+i)) el("path", {d: a.p, fill: `url(#st${side})`}, svg); }
+    const seats = side === "L" ? E.seatsL : E.seatsR;
+    for (const j in seats) el("path", {d: seats[j].o, fill: "none", stroke: "#8a8478", "stroke-width": 1.2}, svg);
+    el("path", {d: (side === "L" ? E.today : E.new).o, fill: "none", stroke: "#1a1a2e", "stroke-width": 3.5, "stroke-linejoin": "round"}, svg);
+    const fs = span / 34;
+    for (const i in A) { if (!(today.has(+i) || neu.has(+i))) continue; const a = A[i];
+      const t = txt(svg, a.c[0], a.c[1], a.name, {"text-anchor": "middle", "font-size": fs, fill: "#1a1a2e", "font-weight": moved.has(+i) ? 500 : 400, style: `stroke-width:${fs / 4}px`}); t.style.fontSize = fs + "px"; }
+  }
+  // label the neighbouring MP seats
+  function seatLabels(svgId, side) {
+    const svg = document.getElementById(svgId), seats = side === "L" ? E.seatsL : E.seatsR, key = side === "L" ? "lj" : "rj";
+    const me = side === "L" ? E.today.name : E.new.name;
+    for (const j in seats) { if (seats[j].name === me) continue;
+      const own = Object.entries(A).filter(([i, a]) => String(a[key]) === j && !today.has(+i) && !neu.has(+i)).map(([, a]) => a.c);
+      const use = own; if (!use.length) continue;
+      const x = use.reduce((t, c) => t + c[0], 0) / use.length, y = use.reduce((t, c) => t + c[1], 0) / use.length;
+      const dx = x - cx, dy = y - cy, fs = span / 30, m = span * .03, nm = seats[j].name.replace(/ [A-H]$/, "");
+      let tx, ty, anchor, label;
+      if (Math.abs(dx) > Math.abs(dy) * 1.2) { tx = dx > 0 ? vb[0] + vb[2] - m : vb[0] + m; ty = vb[1] + vb[3] - m; anchor = dx > 0 ? "end" : "start"; label = dx > 0 ? `${nm} →` : `← ${nm}`; }
+      else { tx = Math.min(Math.max(x, vb[0] + span * .2), vb[0] + vb[2] - span * .2); ty = dy > 0 ? vb[1] + vb[3] - m : vb[1] + fs * 1.3; anchor = "middle"; label = dy > 0 ? `${nm} ↓` : `↑ ${nm}`; }
+      const t = txt(svg, tx, ty, label, {"text-anchor": anchor, fill: "#5f584c", style: `stroke-width:${fs / 4}px;font-size:${fs}px;font-family:'Source Serif 4',Georgia,serif;font-style:italic`}); }
+  }
+  draw("exL", "L"); draw("exR", "R"); seatLabels("exL", "L"); seatLabels("exR", "R");
+  const sum = m => m.reduce((t, i) => t + lead(i), 0);
+  const lt = sum(E.today.m), ln = sum(E.new.m);
+  const who = v => v > 0 ? `<span class="n-bjp">BJP ahead by ${fmt(v)}</span>` : `<span class="n-ind">SP ahead by ${fmt(v)}</span>`;
+  document.getElementById("resL").innerHTML = `Winner: SP`;
+  document.getElementById("resR").innerHTML = `Winner: BJP`;
+  const o = E.out[0], n = E.in[0];
+  const name = j => (E.seatsR[A[j].rj] || {}).name || "", oldName = j => (E.seatsL[A[j].lj] || {}).name || "";
+  const nb = s => s.replace(/ [A-H]$/, "");
+  document.getElementById("ledger").innerHTML = `
+    <div class="row"><span class="op"></span><div class="what"><b>Faizabad today</b><span>${E.today.m.length} MLA seats</span></div><span class="num">${who(lt)}</span></div>
+    <div class="row"><span class="op">−</span><div class="what"><b>${A[o].name} moves out</b><span>It goes to ${nb(name(o))}, which the SP still wins.</span></div><span class="num">${lead(o) > 0 ? `<span class="n-bjp">BJP +${fmt(lead(o))}</span> here` : `<span class="n-ind">SP +${fmt(lead(o))}</span> here`}</span></div>
+    <div class="row"><span class="op">+</span><div class="what"><b>${A[n].name} moves in</b><span>It comes from ${oldName(n)}, which the BJP still wins.</span></div><span class="num">${lead(n) > 0 ? `<span class="n-bjp">BJP +${fmt(lead(n))}</span> here` : `<span class="n-ind">SP +${fmt(lead(n))}</span> here`}</span></div>
+    <div class="row total"><span class="op">=</span><div class="what"><b>Faizabad with new lines</b><span>${E.new.m.length} MLA seats</span></div><span class="num">${who(ln)}</span></div>`;
+}
+
+// ---- toy ----
+{
+  const n = 5, s = 60, off = 10, G = "#2f8f6f", P = "#8458b3", GL = "#cfe9dd", PL = "#e3d5f1";
+  const purple = i => (i % n) < 2;
+  const MAPS = [
+    {seat: Array.from({length: 25}, (_, i) => i % n),
+     why: "Each MP seat is one column. Green wins 3 seats and Purple wins 2. This is close to how people voted."},
+    {seat: Array.from({length: 25}, (_, i) => Math.floor(i / n)),
+     why: "Each MP seat is one row. Purple's voters are split across all 5 seats. Purple loses every seat, 3 to 2."},
+    {seat: [0,0,0,3,3, 0,0,3,3,3, 1,1,1,1,4, 1,2,2,4,4, 2,2,2,4,4],
+     why: "Green's voters are packed into 2 seats. Green wins those 5 to 0, but loses the other 3. The smaller party wins."},
+  ];
+  const svg = document.getElementById("toy"), btns = [...document.querySelectorAll(".maps3 button")];
+  const bgs = [];
+  for (let i = 0; i < 25; i++) { const x = off + (i % n) * s, y = off + Math.floor(i / n) * s;
+    bgs.push(el("rect", {x, y, width: s, height: s, class: "bg"}, svg));
+    el("rect", {x, y, width: s, height: s, fill: "none", stroke: "#fff", "stroke-width": 1}, svg);
+    el("circle", {cx: x + s / 2, cy: y + s / 2, r: 15, fill: purple(i) ? P : G}, svg); }
+  const lines = el("g", {stroke: "#1a1a2e", "stroke-width": 5, "stroke-linecap": "round"}, svg);
+  function show(m) {
+    const seat = MAPS[m].seat, g = [0,0,0,0,0];
+    seat.forEach((k, i) => { if (!purple(i)) g[k]++; });
+    const win = g.map(v => v >= 3 ? "G" : "P");
+    seat.forEach((k, i) => bgs[i].setAttribute("fill", win[k] === "G" ? GL : PL));
+    lines.textContent = "";
+    const L = (x1, y1, x2, y2) => el("line", {x1, y1, x2, y2}, lines);
+    seat.forEach((k, i) => { const r = Math.floor(i / n), c = i % n, x = off + c * s, y = off + r * s;
+      if (r === 0 || seat[i - n] !== k) L(x, y, x + s, y);
+      if (c === 0 || seat[i - 1] !== k) L(x, y, x, y + s);
+      if (r === n - 1) L(x, y + s, x + s, y + s);
+      if (c === n - 1) L(x + s, y, x + s, y + s); });
+    const gw = win.filter(w => w === "G").length;
+    document.getElementById("tally").innerHTML = `<span style="color:${G}">Green ${gw}</span> · <span style="color:${P}">Purple ${5 - gw}</span>`;
+    document.getElementById("why").textContent = MAPS[m].why;
+    btns.forEach((b, k) => b.setAttribute("aria-pressed", k === m));
+  }
+  btns.forEach((b, k) => b.onclick = () => show(k));
+  show(0);
+}
+})();
+</script>
+</body>
+</html>

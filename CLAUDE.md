@@ -85,6 +85,19 @@ Notes:
 - `index.html` references `styles.css`/`app.js` with a `?v=` cache-buster — the source repo bumps it on every change; just make sure the copied files carry the new value.
 - Do not copy the historical `asddo-counter-sign` v1/v2 assets or `assets/fonts/README.md`'s siblings beyond the three .ttf files — keeps the deploy ~6 MB.
 
+### Who Draws the Lines? (delimitation)
+
+`who-draws-the-lines/` (story) and `who-draws-the-lines/explorer/` (seat explorer, ~16 MB `data.js`) are generated in the simulation repo. **Never edit them here**; publish by copying:
+
+```bash
+cd "/Users/avinash/AICodeLab/Explainers/delimitation/real-election-simulation"
+.venv/bin/python src/build_seat_explorer.py   # only if scenario data changed
+.venv/bin/python src/build_story_data.py
+scripts/publish_datachutney.sh /Users/avinash/AICodeLab/mohavinash.github.io
+```
+
+Story source: `visualizations/story/`; explorer source: `visualizations/seat-explorer/`.
+
 ### Other Stories
 
 The cognitive surrender and delhi excise explainers live directly in this repo (no separate source). Edit in place.
