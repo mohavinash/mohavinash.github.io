@@ -34,7 +34,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .crumbs .sep{color:var(--mute)}
 .crumbs .up{margin-left:auto;border:1.5px solid var(--ink);background:#fff;text-decoration:none;padding:.35rem .8rem;font-family:var(--body);font-size:.92rem;font-weight:600}
 h1{font-family:var(--serif);font-size:1.75rem;line-height:1.15;letter-spacing:-.01em;margin:.4rem 0 .4rem}
-.ask{font-size:1.05rem;color:var(--ink2);margin:0 0 1rem;max-width:640px}
+.ask{font-size:1.05rem;color:var(--ink2);margin:0 0 1rem;max-width:640px;min-height:3.1em}
+h1{min-height:2.3em;display:flex;align-items:flex-end}
 .ask button{border:0;background:none;padding:0;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;font-weight:600}
 
 .seg{display:none;border:1.5px solid var(--ink);background:#fff;margin-bottom:.7rem}
@@ -79,13 +80,8 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-family:var(--mono);color:var(--mute)}
 details[open] summary::after{content:"–"}
 
-.swap{background:var(--card);border:1px solid var(--rule);padding:1rem 1.1rem;margin:0 0 1.2rem}
-.meters{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.45rem .8rem;align-items:center;font-family:var(--mono);font-size:.74rem;color:var(--ink2)}
-.meter{position:relative;height:20px;background:var(--land)}
-.meter::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:2px solid var(--ink)}
-.meter i{position:absolute;top:0;bottom:0}
-.ends{grid-column:2;display:flex;justify-content:space-between;font-size:.68rem;color:var(--mute)}
-.ledger{list-style:none;margin:.9rem 0 0;padding:0;border-top:1px solid var(--rule)}
+.under h3{font-family:var(--mono);font-size:.74rem;font-weight:500;color:var(--ink2);margin:.9rem 0 0}
+.ledger{list-style:none;margin:.4rem 0 0;padding:0;border-top:1px solid var(--rule)}
 .ledger li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--rule)}
 .ledger li.t{font-weight:600}
 .ledger small{display:block;color:var(--mute);font-size:.85rem;font-weight:400}
@@ -109,7 +105,8 @@ tr.tot td{font-weight:600;border-top:1.5px solid var(--ink)}
 .embed .wrap{padding:0 0 .4rem;max-width:none}
 @media (max-width:760px){
   html{font-size:16px}
-  h1{font-size:1.45rem}
+  h1{font-size:1.45rem;min-height:3.5em}
+  .ask{min-height:4.6em}
   .seg{display:flex;position:sticky;top:0;z-index:4}
   .grid{grid-template-columns:minmax(0,1fr);touch-action:pan-y}
   .grid>.side{grid-area:1/1;transition:opacity .25s}
@@ -129,12 +126,10 @@ tr.tot td{font-weight:600;border-top:1.5px solid var(--ink)}
   <h1 id="answer" aria-live="polite"></h1>
   <p class="ask" id="ask"></p>
 
-  <div class="swap" id="swap" hidden></div>
-
   <div class="seg" id="seg" role="group" aria-label="Choose lines"><button data-s="L" aria-pressed="true"></button><button data-s="R" aria-pressed="false"></button></div>
   <div class="grid" id="grid" data-side="L">
-    <section class="side"><h2>2024 lines</h2><div class="head" id="headL"></div><div class="map" id="mapL"></div></section>
-    <section class="side"><h2>New lines, drawn to help the NDA</h2><div class="head" id="headR"></div><div class="map" id="mapR"></div></section>
+    <section class="side"><h2>2024 lines</h2><div class="head" id="headL"></div><div class="map" id="mapL"></div><div class="under" id="underL"></div></section>
+    <section class="side"><h2>New lines, drawn to help the NDA</h2><div class="head" id="headR"></div><div class="map" id="mapR"></div><div class="under" id="underR"></div></section>
   </div>
   <p class="swipe">Swipe the map, or use the buttons</p>
   <div class="leg" id="legend"></div>
@@ -227,7 +222,7 @@ function boxOf(ids) { const b = [1e9, 1e9, -1e9, -1e9];
   ids.forEach(i => { const x = ACS[i].b; b[0] = Math.min(b[0], x[0]); b[1] = Math.min(b[1], x[1]); b[2] = Math.max(b[2], x[2]); b[3] = Math.max(b[3], x[3]); }); return b; }
 
 // ---------- navigation ----------
-function toTop() { const c = $("crumbs"), r = c.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .6) c.scrollIntoView({behavior: RM ? "auto" : "smooth"}); }
+function toTop() { if (parent !== window) return parent.postMessage({wdlTop: 1}, "*"); const c = $("crumbs"), r = c.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .6) c.scrollIntoView({behavior: RM ? "auto" : "smooth"}); }
 function goIndia() { Object.assign(st, {level: "india", state: null, focus: null, partner: null}); setVB(fit([70, 30, 830, 900], 0)); update(); }
 function goState(s) { toTop(); Object.assign(st, {level: "state", state: s, focus: null, partner: null}); setVB(fit(stateBox[s])); update(); }
 function bestPartner(side, j) {
@@ -323,22 +318,18 @@ function stateView() {
     `<details><summary>All ${all.length} seats with new lines</summary><ul class="rows">${all.map(x => rowBtn(`data-j="${x.j}"`, x.d.name, x.d.same ? "same lines" : "", `<span class="${CLS[x.d.bloc] || "cO"}">${pn(x.d.party)}</span>`)).join("")}</ul></details>`;
 }
 function seatView(C) {
-  const {dl, dr, out, inn} = C, w0 = C.l0 >= 0 ? C.la : C.lb, w1 = C.l1 >= 0 ? C.la : C.lb, swap = $("swap");
+  const {dl, dr, out, inn} = C, w0 = C.l0 >= 0 ? C.la : C.lb, w1 = C.l1 >= 0 ? C.la : C.lb;
   $("headL").innerHTML = `<p class="res">${who(C, C.l0)}</p>`; $("headR").innerHTML = `<p class="res">${who(C, C.l1)}</p>`; setSeg(`${w0} wins`, `${w1} wins`);
   $("legend").innerHTML = `<span><i style="background:${TINT[C.ba][1]}"></i>${C.la} ahead in this MLA seat</span><span><i style="background:${TINT[C.bb][1]}"></i>${C.lb} ahead</span><span><i style="border:3px solid ${INK}"></i>The MP seat</span><span><i style="border:1.5px dashed ${INK}"></i>MLA seat that moves</span>`;
-  if (!C.moved.size) { $("answer").textContent = `${dl.name}: the same lines in both maps.`; $("ask").textContent = "Nothing moved here. Go back and pick another seat."; swap.hidden = true; detail.innerHTML = ""; return; }
+  if (!C.moved.size) { $("answer").textContent = `${dl.name}: the same lines in both maps.`; $("ask").textContent = "Nothing moved here. Go back and pick another seat."; detail.innerHTML = ""; return; }
   $("answer").textContent = w0 !== w1 ? `${dl.name}: ${w0} wins with 2024 lines. ${w1} wins with new lines.` : `${dr.name}: ${w1} still wins, but by ${Math.abs(C.l1) < Math.abs(C.l0) ? "less" : "more"}.`;
-  $("ask").textContent = `${out.length} MLA seat${out.length === 1 ? " goes" : "s go"} out and ${inn.length} come${inn.length === 1 ? "s" : ""} in. No vote changed.` + (w0 === w1 && Math.abs(C.l1) < Math.abs(C.l0) ? " Its spare votes now help a seat next to it." : "");
-  const max = Math.max(Math.abs(C.l0), Math.abs(C.l1)) * 1.15 || 1;
-  const bar = v => { const w = Math.abs(v) / max * 50; return `<div class="meter"><i style="left:${v >= 0 ? 50 : 50 - w}%;width:${w}%;background:${COL[v >= 0 ? C.ba : C.bb]}"></i></div>`; };
+  $("ask").textContent = `${out.length} MLA seat${out.length === 1 ? " goes" : "s go"} out and ${inn.length} come${inn.length === 1 ? "s" : ""} in. They have a dashed outline. No vote changed.` + (w0 === w1 && Math.abs(C.l1) < Math.abs(C.l0) ? " Its spare votes now help a seat next to it." : "");
   const mv = (i, dir) => { const a = ACS[i], sid = dir === "out" ? R : L, k = acSeat[sid][i], o = k >= 0 ? D.scen[sid].d[k] : null, l = a.v[C.A] - a.v[C.B];
     const where = !o ? "" : dir === "out" ? `goes to <button data-r="${k}">${o.name}</button>` : `comes from ${o.name}`;
-    return `<li><span>${dir === "out" ? "Out" : "In"}: ${a.name}<small>${where}</small></span><span class="n">${plus(C, l)}<br>${dir === "out" ? "leaves" : "arrives"}</span></li>`; };
-  swap.hidden = false;
-  swap.innerHTML = `<div class="meters"><span>2024 lines</span>${bar(C.l0)}<span>New lines</span>${bar(C.l1)}<div class="ends"><span>← ${C.lb} ahead</span><span>${C.la} ahead →</span></div></div>
-    <ul class="ledger"><li class="t"><span>${dl.name}, 2024 lines</span><span class="n">${who(C, C.l0)}</span></li>${out.map(i => mv(i, "out")).join("")}${inn.map(i => mv(i, "in")).join("")}
-    <li class="t"><span>${dr.name}, new lines</span><span class="n">${who(C, C.l1)}</span></li></ul>`;
-  swap.querySelectorAll("[data-r]").forEach(b => b.onclick = () => goSeat("R", +b.dataset.r));
+    return `<li><span>${a.name}<small>${where}</small></span><span class="n">${plus(C, l)}</span></li>`; };
+  $("underL").innerHTML = `<h3>${out.length} MLA seat${out.length === 1 ? " goes" : "s go"} out</h3><ul class="ledger">${out.map(i => mv(i, "out")).join("")}</ul>`;
+  $("underR").innerHTML = `<h3>${inn.length} MLA seat${inn.length === 1 ? " comes" : "s come"} in</h3><ul class="ledger">${inn.map(i => mv(i, "in")).join("")}</ul>`;
+  $("underL").querySelectorAll("[data-r]").forEach(b => b.onclick = () => goSeat("R", +b.dataset.r));
   const f = st.focus, fd = f.side === "L" ? dl : dr, other = f.side === "L" ? R : L, cnt = {};
   fd.m.forEach(i => { const k = acSeat[other][i]; if (k >= 0) cnt[k] = (cnt[k] || 0) + 1; });
   const parts = Object.keys(cnt).map(Number).sort((a, b) => cnt[b] - cnt[a]);
@@ -360,7 +351,7 @@ function crumbs(C) {
 }
 function update() {
   const C = st.level === "seat" ? compare() : null;
-  if (!C) $("swap").hidden = true;
+  $("underL").innerHTML = $("underR").innerHTML = "";
   paint(ML, C); paint(MR, C); applyVB(); crumbs(C);
   if (st.level === "india") indiaView(); else if (st.level === "state") stateView(); else seatView(C);
   detail.querySelectorAll("button[data-s]").forEach(b => b.onclick = () => goState(b.dataset.s));

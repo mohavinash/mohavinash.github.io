@@ -589,7 +589,10 @@ fair(); let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTim
     else if (hash) fr.contentWindow.location.replace(new URL(src, location.href).href);
   }
   $("playGo").onclick = () => openPlay();
-  addEventListener("message", e => { if (fr && e.source === fr.contentWindow && e.data && e.data.wdlH) fr.style.height = e.data.wdlH + 4 + "px"; });
+  addEventListener("message", e => { if (!fr || e.source !== fr.contentWindow || !e.data) return;
+    if (e.data.wdlH) fr.style.height = e.data.wdlH + 4 + "px";
+    // the map asks to be brought back into view after a tap that changes level
+    if (e.data.wdlTop) { const t = box.getBoundingClientRect().top; if (t < 50 || t > innerHeight * .4) scrollTo({top: scrollY + t - 56, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}); } });
   document.addEventListener("click", e => { const a = e.target.closest("[data-play]"); if (a) openPlay(a.dataset.play); });
   const slow = navigator.connection && navigator.connection.saveData;
   if (matchMedia("(min-width:761px)").matches && !slow)
