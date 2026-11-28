@@ -2,285 +2,219 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script defer src="https://umami-production-daa4.up.railway.app/script.js" data-website-id="c412f3c1-880b-4977-bdd6-33e193b2e7aa"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="oeEvB4hLQBeqZbkOSB4GOCf_H9AUBiQKHC-dlHLYaaA">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
-<title>Seat explorer: same 2024 votes, new lines — DataChutney</title>
-<meta name="description" content="Compare every Lok Sabha seat under today's lines and under lines drawn to help one side, using the real 2024 votes.">
-<meta name="robots" content="index,follow">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Full map: same 2024 votes, new seat lines — DataChutney</title>
+<meta name="description" content="Open any state and any Lok Sabha seat. See how new seat lines change the winner with the same 2024 votes.">
+<link rel="canonical" href="https://datachutney.io/who-draws-the-lines/explorer/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 :root{
-  --bg:#f7f3ec; --ink:#1a1a2e; --mute:#5f5f6e; --line:#d4cfc5; --land:#e6e0d4;
-  --bjp:#d8702f; --ally:#c9a640; --india:#3f6fb5; --other:#8e7a96;
-  --g:#2f8f6f; --p:#8458b3; --ok:#2f7d5b; --warn:#a8741a; --no:#7d8792;
-  font-family:"Source Serif 4",Georgia,serif;
-  font-feature-settings:"tnum" 1;
+  --bg:#f7f3ec; --card:#fffdf8; --ink:#1a1a2e; --ink2:#4a4a5a; --mute:#6b6b7b; --rule:#d4cfc5; --accent:#b8860b;
+  --nda:#d8702f; --ndaD:#b4561c; --ind:#3f6fb5; --oth:#a79aad; --land:#e6e0d4;
+  --serif:"Playfair Display",Georgia,serif; --body:"Source Serif 4",Georgia,serif; --mono:"JetBrains Mono","Courier New",monospace;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink)}
-.wrap{max-width:1440px;margin:0 auto;padding:30px 32px 60px}
-button{font:inherit}
-button:focus-visible,tr:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--india);outline-offset:2px}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:1.2rem 1.25rem 3rem}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.2rem;text-decoration:none}
+.brand span{color:var(--accent)}
+.top a.back{font-size:.95rem}
 
-/* top bar */
-.top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px;font-size:15px}
-.top a{color:var(--ink)}
-.top .brand{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:18px;text-decoration:none}
-.top .brand span{color:#b8860b}
-.mapsec h1{font-family:"Playfair Display",Georgia,serif;font-size:36px;line-height:1.1;margin:8px 0 8px;letter-spacing:-.01em}
-/* map section */
-.mapsec h2{font-size:28px;margin:26px 0 6px;letter-spacing:-.01em}
-.mapsec>p{font-size:17px;line-height:1.5;color:#3a4552;margin:0 0 16px;max-width:70ch}
-.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:12px}
-.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
-.seg button{font-size:14px;border:0;background:none;padding:8px 14px;cursor:pointer;color:var(--ink)}
-.seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-.ctl-label{font-size:15px;color:var(--mute);margin-right:8px}
-.cta{font-size:15px;font-weight:600;border:0;background:var(--bjp);color:#fff;border-radius:6px;padding:9px 16px;cursor:pointer}
-.crumbs{display:flex;align-items:center;gap:6px;font-size:15px;margin:6px 0 12px;min-height:32px;scroll-margin-top:10px}
-.crumbs button{border:0;background:none;padding:2px 4px;color:var(--india);cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem;font-family:var(--mono);font-size:.74rem;min-height:2.3rem;scroll-margin-top:.6rem}
+.crumbs button{border:0;background:none;padding:.3rem .2rem;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
 .crumbs .sep{color:var(--mute)}
-.crumbs .here{font-weight:600}
-.crumbs .back{margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;border-radius:6px;padding:5px 12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.grid>*,.seatlists>*,.side{min-width:0}
-.side h2{font-size:15px;font-weight:600;margin:0;color:var(--mute)}
-.score{display:flex;align-items:baseline;gap:14px;margin:4px 0 8px;flex-wrap:wrap}
-.score .big{font-size:30px;font-weight:700}
-.score .chip{font-size:15px}
-.score .delta{font-size:15px;font-weight:700;padding:2px 8px;border-radius:4px;background:#fff}
-.bar{position:relative;height:22px;display:flex;border-radius:3px;overflow:hidden;background:var(--land)}
-.bar div{height:100%;transition:width .5s ease}
-.bar .maj{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
-.barcap{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);margin-top:4px;min-height:16px}
-.seathead{font-size:22px;font-weight:700;margin:4px 0 0}
-.seathead small{display:block;font-size:15px;font-weight:500;color:var(--mute);margin-top:2px}
-.map{position:relative;margin-top:12px;background:#fffdf8;border-radius:6px;aspect-ratio:1/1.02;overflow:hidden}
+.crumbs .up{margin-left:auto;border:1.5px solid var(--ink);background:#fff;text-decoration:none;padding:.35rem .8rem;font-family:var(--body);font-size:.92rem;font-weight:600}
+h1{font-family:var(--serif);font-size:1.75rem;line-height:1.15;letter-spacing:-.01em;margin:.4rem 0 .4rem}
+.ask{font-size:1.05rem;color:var(--ink2);margin:0 0 1rem;max-width:640px}
+.ask button{border:0;background:none;padding:0;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;font-weight:600}
+
+.seg{display:none;border:1.5px solid var(--ink);background:#fff;margin-bottom:.7rem}
+.seg button{flex:1;border:0;background:none;padding:.5rem .4rem;font-weight:600;font-size:.95rem;line-height:1.2;min-height:48px}
+.seg button small{display:block;font-family:var(--mono);font-weight:400;font-size:.68rem;color:var(--mute)}
+.seg button+button{border-left:1.5px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button[aria-pressed=true] small{color:#cfcfdc}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem}
+.side h2{font-family:var(--mono);font-size:.78rem;font-weight:500;color:var(--ink2);margin:0 0 .45rem}
+.head{min-height:30px}
+.sbar{position:relative;display:flex;height:26px;background:var(--land)}
+.sbar i{display:block;height:100%}
+.sbar .n{background:var(--nda)}.sbar .o{background:var(--oth)}.sbar .i{background:var(--ind)}
+.sbar b{position:absolute;top:0;line-height:26px;font-family:var(--mono);font-size:.8rem;font-weight:500;color:#fff;padding:0 .45rem}
+.sbar b.l{left:0}.sbar b.r{right:0}
+.sbar .maj{position:absolute;left:50%;top:-4px;bottom:-4px;border-left:2px dashed var(--ink)}
+.res{font-family:var(--serif);font-size:1.25rem;font-weight:700;line-height:30px;margin:0}
+.map{margin-top:.6rem;background:var(--card);border:1px solid var(--rule);aspect-ratio:1/1;overflow:hidden}
 .map svg{width:100%;height:100%;display:block;cursor:pointer}
 .map svg path{vector-effect:non-scaling-stroke}
-.map svg text{pointer-events:none;font-family:inherit;paint-order:stroke;stroke:#fff;stroke-linejoin:round}
-.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
-.zoom button{width:32px;height:32px;font-size:18px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
-.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;margin:14px 0 4px;align-items:center}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:6px;vertical-align:-2px}
-.hint{font-size:15px;color:var(--mute);min-height:20px;margin:6px 0 0}
-.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.4;padding:7px 10px;border-radius:5px;max-width:300px;z-index:9;display:none}
-.story{background:#fff;border-radius:8px;padding:18px 22px;margin-bottom:18px;display:none}
-.story h3{font-size:22px;line-height:1.3;margin:0 0 4px}
-.story p{font-size:16px;line-height:1.5;color:#3a4552;margin:0 0 14px;max-width:80ch}
-.wf{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:8px 16px;align-items:center;font-size:14px}
-.wf .lab{line-height:1.3}
-.wf .lab b{display:block;font-size:15px}
-.wf .track{position:relative;height:28px}
-.wf .zero{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
-.wf .bk{position:absolute;top:3px;height:22px;border-radius:3px}
-.wf .val{position:absolute;top:4px;font-size:14px;font-weight:600;white-space:nowrap}
-.wf .axis{display:flex;justify-content:space-between;font-size:14px;font-weight:600;grid-column:2}
-.detail{margin-top:26px}
-.detail h3{font-size:20px;margin:0 0 6px}
-.detail p{font-size:16px;line-height:1.5;color:var(--mute);margin:0 0 12px;max-width:80ch}
-.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:6px}
-table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
-th,td{padding:7px 10px;text-align:right;border-bottom:1px solid #ece6da;white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-th{font-weight:600;color:var(--mute);font-size:13px;background:#f6f2ea}
-tr.click{cursor:pointer}
-tr.click:hover td{background:#f6f0e3}
-td.l,th.l{text-align:left}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
-.pos{color:var(--bjp);font-weight:600}.neg{color:var(--india);font-weight:600}
-tr.total td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
-tr.moved td{background:repeating-linear-gradient(135deg,#fff 0 6px,#f1f3f6 6px 9px)}
-.tag{font-size:12px;color:var(--mute)}
-.flip{font-size:12px;font-weight:600;color:#fff;background:var(--ink);border-radius:3px;padding:1px 6px;margin-left:6px}
-.seatlists{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}
-.chips button{font-size:14px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:4px 12px;cursor:pointer}
-.chips button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
-.note{font-size:13px;color:var(--mute);margin-top:30px;line-height:1.55;max-width:100ch}
-.sideSeg{display:none}
-.embed .top,.embed .mapsec,.embed .note{display:none}
+.map svg text{pointer-events:none;font-family:var(--mono);paint-order:stroke;stroke:#fffdf8;stroke-linejoin:round;text-anchor:middle}
+.map svg text.gain{fill:#fff;stroke:var(--ink);font-weight:500}
+.leg{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.82rem;color:var(--mute);margin:.7rem 0 0}
+.leg i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px}
+.swipe{display:none;font-family:var(--mono);font-size:.68rem;color:var(--mute);text-align:center;margin:.5rem 0 0}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:.78rem;line-height:1.4;padding:.4rem .6rem;max-width:280px;z-index:9;display:none}
+
+.detail{margin-top:1.6rem}
+.detail h3{font-family:var(--serif);font-size:1.25rem;margin:0 0 .5rem}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);columns:2;column-gap:1.4rem}
+.rows li{break-inside:avoid;border-bottom:1px solid var(--rule)}
+.rows button{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.8rem;align-items:baseline;width:100%;border:0;background:none;text-align:left;padding:.6rem .2rem;min-height:46px}
+.rows button:hover{background:#f3eee4}
+.rows .v{font-family:var(--mono);font-size:.8rem;color:var(--ink2);white-space:nowrap}
+.rows .d{font-family:var(--mono);font-size:.85rem;font-weight:500;min-width:2.2rem;text-align:right;white-space:nowrap}
+.cN{color:var(--ndaD)}.cI{color:var(--ind)}.cO{color:#7b6d82}
+details{border-bottom:1px solid var(--rule);margin-top:.2rem}
+summary{cursor:pointer;padding:.7rem .2rem;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--mute)}
+details[open] summary::after{content:"–"}
+
+.swap{background:var(--card);border:1px solid var(--rule);padding:1rem 1.1rem;margin:0 0 1.2rem}
+.meters{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.45rem .8rem;align-items:center;font-family:var(--mono);font-size:.74rem;color:var(--ink2)}
+.meter{position:relative;height:20px;background:var(--land)}
+.meter::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:2px solid var(--ink)}
+.meter i{position:absolute;top:0;bottom:0}
+.ends{grid-column:2;display:flex;justify-content:space-between;font-size:.68rem;color:var(--mute)}
+.ledger{list-style:none;margin:.9rem 0 0;padding:0;border-top:1px solid var(--rule)}
+.ledger li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--rule)}
+.ledger li.t{font-weight:600}
+.ledger small{display:block;color:var(--mute);font-size:.85rem;font-weight:400}
+.ledger small button{border:0;background:none;padding:0;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.ledger .n{font-family:var(--mono);font-size:.82rem;white-space:nowrap;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:0 0 1rem;font-size:.92rem;color:var(--ink2)}
+.chips button{border:1px solid var(--rule);background:#fff;border-radius:99px;padding:.35rem .8rem;min-height:40px}
+.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.85rem;margin:0 0 1rem}
+caption{text-align:left;font-weight:600;padding:.4rem 0}
+th,td{padding:.35rem .4rem;text-align:right;border-bottom:1px solid #ece6da;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{font-weight:400;color:var(--mute);font-size:.78rem}
+tr.mv td:first-child{font-weight:600}
+tr.tot td{font-weight:600;border-top:1.5px solid var(--ink)}
+.note{font-family:var(--mono);font-size:.68rem;color:var(--mute);line-height:1.6;margin-top:1.6rem;max-width:640px}
+
+.embed .top,.embed .note{display:none}
 .embed body{background:transparent}
-.embed .wrap{padding:0 2px 10px}
-@media (max-width:860px){
-  .wrap{padding:20px 14px 40px}
-  .grid,.seatlists{grid-template-columns:1fr}
-  .sideSeg{display:flex;position:sticky;top:0;z-index:4;margin:0 0 10px;border:1.5px solid var(--ink);border-radius:0}
-  .sideSeg button{flex:1;min-height:46px;font-weight:600;font-size:15px}
+.embed .wrap{padding:0 0 .4rem;max-width:none}
+@media (max-width:760px){
+  html{font-size:16px}
+  h1{font-size:1.45rem}
+  .seg{display:flex;position:sticky;top:0;z-index:4}
+  .grid{grid-template-columns:minmax(0,1fr);touch-action:pan-y}
   .grid>.side{grid-area:1/1;transition:opacity .25s}
   .grid[data-side=L]>.side:nth-child(2),.grid[data-side=R]>.side:first-child{visibility:hidden;opacity:0;pointer-events:none}
-  .mapsec h1{font-size:28px}
-  .wf{grid-template-columns:1fr}.wf .axis{grid-column:1}
+  .side h2{display:none}
+  .swipe{display:block}
+  .rows{columns:1}
 }
-@media (prefers-reduced-motion:reduce){.bar div{transition:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <pattern id="stripe" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)"><rect width="3.2" height="8" fill="#17202b" fill-opacity=".55"/></pattern>
-</defs></svg>
-<div class="wrap">
-
-  <div class="top"><a class="brand" href="/">Data<span>Chutney</span></a><a href="../">&larr; Read the story: Who draws the lines?</a></div>
-  <section class="mapsec" id="maps">
-    <h1 id="heroTitle">Seat explorer</h1>
-    <p id="heroText">Same 2024 votes. Left: today's lines. Right: new lines, drawn to help one side. Click a state to look inside. Then click a seat.</p>
-  </section>
-
-  <div class="controls">
-    <div><span class="ctl-label">New lines help</span>
-      <span class="seg" id="obj"><button data-v="nda" aria-pressed="true">NDA</button><button data-v="bjp" aria-pressed="false">BJP alone</button></span></div>
-    <button class="cta" id="example">Show me a seat that changes party</button>
-  </div>
+<div class="wrap" id="wrap">
+  <div class="top"><a class="brand" href="/">Data<span>Chutney</span></a><a class="back" href="../">Back to the story: Who draws the lines?</a></div>
 
   <nav class="crumbs" id="crumbs" aria-label="Where you are"></nav>
-  <section class="story" id="story" aria-live="polite"></section>
+  <h1 id="answer" aria-live="polite"></h1>
+  <p class="ask" id="ask"></p>
 
-  <div class="seg sideSeg" id="sideSeg" role="group" aria-label="Choose lines"><button data-s="L" aria-pressed="true">2024 lines</button><button data-s="R" aria-pressed="false">New lines</button></div>
+  <div class="swap" id="swap" hidden></div>
+
+  <div class="seg" id="seg" role="group" aria-label="Choose lines"><button data-s="L" aria-pressed="true"></button><button data-s="R" aria-pressed="false"></button></div>
   <div class="grid" id="grid" data-side="L">
-    <section class="side">
-      <h2 id="titleL">Today's lines</h2>
-      <div id="headL"></div>
-      <div class="map" id="mapL"><div class="zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button></div></div>
-    </section>
-    <section class="side">
-      <h2 id="titleR">New lines</h2>
-      <div id="headR"></div>
-      <div class="map" id="mapR"><div class="zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button></div></div>
-    </section>
+    <section class="side"><h2>2024 lines</h2><div class="head" id="headL"></div><div class="map" id="mapL"></div></section>
+    <section class="side"><h2>New lines, drawn to help the NDA</h2><div class="head" id="headR"></div><div class="map" id="mapR"></div></section>
   </div>
-  <div class="legend" id="legend"></div>
-  <p class="hint" id="hint"></p>
+  <p class="swipe">Swipe the map, or use the buttons</p>
+  <div class="leg" id="legend"></div>
 
   <div class="detail" id="detail"></div>
 
-  <p class="note"><b>About this test.</b> Votes: Election Commission 2024 Lok Sabha results for each MLA seat, from voting machines only (postal votes are not included). Parties are grouped into the alliances they used in each state in 2024. A computer searched for new lines that help one side and follow the rules described in the story. It may not have found the best lines possible. 14 MP seats had no reliable map data, and a few seats were kept fixed. These keep their 2024 result. A new MP seat takes the name of the old seat that gives it the most voters.</p>
+  <p class="note">Votes: Election Commission of India, 2024 Lok Sabha results for each MLA seat, from voting machines. A computer searched for new lines that help the NDA and follow the rules given in the story. It is the best map it found, not the best possible. 14 MP seats had no reliable map data. They are blank and keep their 2024 result. A new MP seat takes the name of the old seat that gives it the most voters. This is not a forecast.</p>
 </div>
 <div class="tip" id="tip"></div>
 
 <script src="data.js"></script>
 <script>
 (() => {
+const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
 if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("embed");
-{ const grid = document.getElementById("grid"), bs = [...document.getElementById("sideSeg").children];
-  const set = v => { grid.dataset.side = v; bs.forEach(b => b.setAttribute("aria-pressed", b.dataset.s === v)); };
-  bs.forEach(b => b.onclick = () => set(b.dataset.s)); let t0 = null;
-  grid.addEventListener("touchstart", e => { t0 = e.touches[0]; }, {passive: true});
-  grid.addEventListener("touchend", e => { if (!t0) return; const t = e.changedTouches[0], dx = t.clientX - t0.clientX, dy = t.clientY - t0.clientY; t0 = null;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) set(dx < 0 ? "R" : "L"); }, {passive: true});
-  if (parent !== window && window.ResizeObserver) new ResizeObserver(() => parent.postMessage({wdlH: Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)}, "*")).observe(document.body); }
-const D = window.DATA, ACS = D.acs, NS = "http://www.w3.org/2000/svg";
-const COL = {BJP:"#d8702f", ALLY:"#c9a640", INDIA:"#3f6fb5", OTHER:"#8e7a96"};
-const LEAN = {NDA:["#f2c9a9","#dd8a52"], INDIA:["#bccdea","#6f93cc"], OTHER:["#d9cfdd","#a593ad"]};
-const LAND = "#e6e0d4", NEAR = "#cfc6b4";
-const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const SCEN = {nda:"543-admin-nda", bjp:"543-admin-bjp"};
-const st = {obj:"nda", level:"india", state:null, focus:null, partner:null};
-const L = "original-evm";
-const R = () => SCEN[st.obj];
-const fmt = n => Math.round(n).toLocaleString("en-IN");
-const short = n => { const a = Math.abs(n); return a >= 1e5 ? (a / 1e5).toFixed(1) + " lakh" : a >= 1000 ? Math.round(a / 1000) + "k" : String(a); };
-const title = s => D.states[s] ? D.states[s].name : s;
-const nMLA = n => `${n} MLA seat${n === 1 ? "" : "s"}`;
+if (parent !== window && window.ResizeObserver) new ResizeObserver(() => parent.postMessage({wdlH: Math.ceil($("wrap").getBoundingClientRect().height)}, "*")).observe($("wrap"));
 
-// ---------- hero ----------
-{ const a = D.scen[L].national, b = D.scen[SCEN.nda].national;
-  document.getElementById("heroTitle").textContent = `Seat explorer: ${a.NDA} seats become ${b.NDA}`;
-  document.getElementById("heroText").textContent = `The real 2024 votes, not one vote changed. Left: today's lines. Right: new lines, drawn by a computer to help the NDA (or the BJP alone). Click a state to look inside. Then click a seat to see which MLA seats moved.`; }
+const D = window.DATA, ACS = D.acs, L = "original-evm", R = "543-admin-nda";
+const COL = {NDA: "#d8702f", INDIA: "#3f6fb5", OTHER: "#a79aad"};
+const TINT = {NDA: ["#faeadd", "#f0b78f"], INDIA: ["#e6edf8", "#a3bce6"], OTHER: ["#efe9f1", "#cdbfd3"]};
+const CLS = {NDA: "cN", INDIA: "cI", OTHER: "cO"};
+const LAND = "#e6e0d4", NEAR = "#efeae0", INK = "#1a1a2e";
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const PARTY = {INC: "Congress", AITC: "TMC", SHSUBT: "Shiv Sena (UBT)", SHS: "Shiv Sena", NCPSP: "NCP (SP)", AAAP: "AAP", LJPRV: "LJP (RV)", IND: "an independent", ADAL: "Apna Dal", YSRCP: "YSR Congress"};
+const pn = p => PARTY[p] || p;
+const st = {level: "india", state: null, focus: null, partner: null};
+const fmt = n => Math.round(Math.abs(n)).toLocaleString("en-IN");
+const nice = s => s.replace(/\b\w+/g, w => w[0] + w.slice(1).toLowerCase()).replace("Uttarkhand", "Uttarakhand").replace(/ And /g, " and ");
+const title = s => nice(D.states[s] ? D.states[s].name : s);
+const base = n => n.replace(/ [A-H]$/, "");
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
 
 // ---------- indexes ----------
 const acSeat = {};
-for (const sid in D.scen) {
-  const a = new Int32Array(ACS.length).fill(-1);
-  D.scen[sid].d.forEach((d, j) => d.m.forEach(i => a[i] = j));
-  acSeat[sid] = a;
-}
-const seatCol = d => d.party === "BJP" ? COL.BJP : d.bloc === "NDA" ? COL.ALLY : COL[d.bloc] || COL.OTHER;
-const blocCol = b => b === "NDA" ? COL.BJP : COL[b] || COL.OTHER;
-const baseName = n => n.replace(/ [A-H]$/, "");
-const origByName = {};
-D.scen[L].d.forEach(d => origByName[d.s + "|" + d.name] = d);
-function acLean(i) {
-  const a = ACS[i], v = a.v, b = D.keyBloc[a.s];
-  let t = 0, i1 = -1, i2 = -1;
-  for (let k = 0; k < v.length; k++) { t += v[k]; if (k === v.length - 1) continue;
-    if (i1 < 0 || v[k] > v[i1]) { i2 = i1; i1 = k; } else if (i2 < 0 || v[k] > v[i2]) i2 = k; }
-  const m = t ? (v[i1] - (i2 >= 0 ? v[i2] : 0)) / t : 0;
-  return {bloc: b[i1], strong: m >= .1};
-}
-const LEANS = ACS.map((_, i) => acLean(i));
-const stateBox = {};
+[L, R].forEach(sid => { const a = new Int32Array(ACS.length).fill(-1); D.scen[sid].d.forEach((d, j) => d.m.forEach(i => a[i] = j)); acSeat[sid] = a; });
+const origByName = {}; D.scen[L].d.forEach(d => origByName[d.s + "|" + d.name] = d);
+const orig = d => origByName[d.s + "|" + base(d.name)];
+const stateBox = {}, stateMid = {};
 ACS.forEach(a => { const b = stateBox[a.s] || (stateBox[a.s] = [1e9, 1e9, -1e9, -1e9]);
-  b[0] = Math.min(b[0], a.b[0]); b[1] = Math.min(b[1], a.b[1]); b[2] = Math.max(b[2], a.b[2]); b[3] = Math.max(b[3], a.b[3]); });
-for (const k in D.states) if (!stateBox[k]) { const b = D.states[k].bounds; stateBox[k] = [b[0], b[1], b[2], b[3]]; }
+  b[0] = Math.min(b[0], a.b[0]); b[1] = Math.min(b[1], a.b[1]); b[2] = Math.max(b[2], a.b[2]); b[3] = Math.max(b[3], a.b[3]);
+  const m = stateMid[a.s] || (stateMid[a.s] = [0, 0, 0]); m[0] += a.c[0]; m[1] += a.c[1]; m[2]++; });
+for (const k in D.states) if (!stateBox[k]) stateBox[k] = D.states[k].bounds.slice();
+function tally(sid, s) { const x = s ? D.scen[sid].states[s] || {} : D.scen[sid].national;
+  const n = x.NDA || 0, i = x.INDIA || 0, o = x.OTHER || 0; return {n, i, o, tot: n + i + o}; }
+const STATES = Object.keys(D.states).map(s => ({s, a: tally(L, s), b: tally(R, s)})).filter(r => r.a.tot).map(r => ({...r, d: r.b.n - r.a.n}))
+  .sort((x, y) => y.d - x.d || y.a.tot - x.a.tot);
 
 // ---------- maps ----------
-function makeMap(el, side) {
-  const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", side === "L" ? "Map with today's lines" : "Map with new lines");
-  const g = n => { const x = document.createElementNS(NS, "g"); x.setAttribute("class", n); svg.appendChild(x); return x; };
-  const gLand = g("land"), gAc = g("acs"), gSeat = g("seats"), gState = g("states"), gMove = g("move"), gSel = g("sel"), gLab = g("labels");
-  for (const k in D.states) {
-    const p = document.createElementNS(NS, "path"); p.setAttribute("d", D.states[k].path);
-    p.setAttribute("fill", LAND); p.dataset.state = k; gLand.appendChild(p);
-    const q = document.createElementNS(NS, "path"); q.setAttribute("d", D.states[k].path); q.setAttribute("fill", "none");
-    q.setAttribute("stroke", "#6b7682"); q.setAttribute("stroke-width", ".8"); q.style.pointerEvents = "none"; gState.appendChild(q);
-  }
-  const acEls = ACS.map((a, i) => { const p = document.createElementNS(NS, "path");
-    p.setAttribute("d", a.p); p.dataset.i = i; gAc.appendChild(p); return p; });
-  el.appendChild(svg);
-  const m = {svg, gSeat, gMove, gSel, gLab, acEls, side};
-  svg.setAttribute("viewBox", D.view.join(" "));
+function makeMap(box, side) {
+  const svg = el("svg", {role: "img", "aria-label": side === "L" ? "Map with 2024 lines" : "Map with new lines", viewBox: D.view.join(" ")});
+  const g = () => el("g", {}, svg), gLand = g(), gAc = g(), gSeat = g(), gState = g(), gSel = g(), gLab = g();
+  for (const k in D.states) { el("path", {d: D.states[k].path, fill: LAND, "data-state": k}, gLand);
+    el("path", {d: D.states[k].path, fill: "none", stroke: "#fffdf8", "stroke-width": 1, "pointer-events": "none"}, gState); }
+  const acEls = ACS.map((a, i) => el("path", {d: a.p, "data-i": i, "stroke-width": .6}, gAc));
+  D.scen[side === "L" ? L : R].d.forEach(d => el("path", {d: d.o, fill: "none", stroke: "#fffdf8", "stroke-width": .8, "pointer-events": "none"}, gSeat));
+  box.appendChild(svg);
+  const m = {svg, gSeat, gState, gSel, gLab, acEls, side, sid: side === "L" ? L : R};
   svg.addEventListener("click", e => onClick(e, m));
-  svg.addEventListener("mousemove", e => onHover(e, m));
-  svg.addEventListener("mouseleave", () => { tip.style.display = "none"; });
-  el.querySelectorAll(".zoom button").forEach(b => b.onclick = ev => { ev.stopPropagation(); zoomBy(b.dataset.z === "in" ? .6 : 1 / .6); });
+  if (matchMedia("(hover:hover)").matches) { svg.addEventListener("mousemove", e => onHover(e, m)); svg.addEventListener("mouseleave", () => tip.style.display = "none"); }
   return m;
 }
-const tip = document.getElementById("tip");
-const ML = makeMap(document.getElementById("mapL"), "L");
-const MR = makeMap(document.getElementById("mapR"), "R");
-const sidOf = m => m.side === "L" ? L : R();
-function drawSeatOutlines(m) {
-  m.gSeat.textContent = "";
-  D.scen[sidOf(m)].d.forEach(d => { const p = document.createElementNS(NS, "path");
-    p.setAttribute("d", d.o); p.setAttribute("fill", "none"); p.setAttribute("stroke", "#fff");
-    p.setAttribute("stroke-width", "1"); p.style.pointerEvents = "none"; m.gSeat.appendChild(p); });
-}
+const tip = $("tip"), ML = makeMap($("mapL"), "L"), MR = makeMap($("mapR"), "R");
 
-// ---------- shared view: both maps always show the same area ----------
+// both maps always show the same area
 let VB = D.view.slice(), anim = 0;
-function fit(b, pad = .08) {
+function fit(b, pad = .06) {
   const r = ML.svg.clientWidth / Math.max(ML.svg.clientHeight, 1) || 1;
   let w = (b[2] - b[0]) * (1 + 2 * pad), h = (b[3] - b[1]) * (1 + 2 * pad);
   if (w / h > r) h = w / r; else w = h * r;
-  const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
-  return [cx - w / 2, cy - h / 2, w, h];
+  return [(b[0] + b[2]) / 2 - w / 2, (b[1] + b[3]) / 2 - h / 2, w, h];
 }
 function applyVB() {
-  const s = VB.map(x => x.toFixed(2)).join(" ");
-  ML.svg.setAttribute("viewBox", s); MR.svg.setAttribute("viewBox", s);
+  const s = VB.map(x => x.toFixed(2)).join(" "); ML.svg.setAttribute("viewBox", s); MR.svg.setAttribute("viewBox", s);
   const u = VB[2] / Math.max(ML.svg.clientWidth, 1);
-  document.querySelectorAll(".map svg text").forEach(t => {
-    t.setAttribute("font-size", (t.dataset.px * u).toFixed(3)); t.setAttribute("stroke-width", (3 * u).toFixed(3));
-    if (t.dataset.dy) t.setAttribute("dy", (t.dataset.dy * u).toFixed(3)); });
-  [ML, MR].forEach(m => {            // hide labels that would overlap; moved seats and big seats first
-    const ts = [...m.gLab.querySelectorAll("text")], groups = [];
-    for (let k = 0; k < ts.length; k += 2) groups.push([ts[k], ts[k + 1]]);
-    groups.sort((x, y) => y[0].dataset.mv - x[0].dataset.mv || y[0].dataset.w - x[0].dataset.w);
-    const placed = [];
-    groups.forEach(([n, l]) => {
-      const x = (+n.getAttribute("x") - VB[0]) / u, y = (+n.getAttribute("y") - VB[1]) / u;
-      const hw = Math.max(n.textContent.length, l.textContent.length) * 3.3 + 2, box = [x - hw, y - 13, x + hw, y + 20];
-      const ok = n.dataset.w / u >= 26 && !placed.some(p => box[0] < p[2] && box[2] > p[0] && box[1] < p[3] && box[3] > p[1]);
-      if (ok) placed.push(box);
-      n.style.display = l.style.display = ok ? "" : "none";
-    });
-  });
-  const pt = document.querySelector("#stripe"); pt.setAttribute("width", 7 * u); pt.setAttribute("height", 7 * u);
-  pt.firstElementChild.setAttribute("width", 3 * u); pt.firstElementChild.setAttribute("height", 7 * u);
+  [ML, MR].forEach(m => { const placed = [];
+    [...m.gLab.children].sort((a, b) => b.dataset.pr - a.dataset.pr).forEach(t => {
+      t.setAttribute("font-size", (t.dataset.px * u).toFixed(3)); t.setAttribute("stroke-width", (3 * u).toFixed(3));
+      const x = (+t.getAttribute("x") - VB[0]) / u, y = (+t.getAttribute("y") - VB[1]) / u, hw = t.textContent.length * 3.6 + 3, bx = [x - hw, y - 12, x + hw, y + 5];
+      const ok = t.dataset.pr > 1 || !placed.some(p => bx[0] < p[2] && bx[2] > p[0] && bx[1] < p[3] && bx[3] > p[1]);
+      if (ok) placed.push(bx); t.style.display = ok ? "" : "none"; }); });
 }
 function setVB(t) {
   cancelAnimationFrame(anim);
@@ -289,309 +223,178 @@ function setVB(t) {
     VB = a.map((v, i) => v + (t[i] - v) * e); applyVB(); if (k < 1) anim = requestAnimationFrame(step); };
   anim = requestAnimationFrame(step);
 }
-function zoomBy(f) { const cx = VB[0] + VB[2] / 2, cy = VB[1] + VB[3] / 2; setVB([cx - VB[2] * f / 2, cy - VB[3] * f / 2, VB[2] * f, VB[3] * f]); }
-function boxOf(idxs) { const b = [1e9, 1e9, -1e9, -1e9];
-  idxs.forEach(i => { const x = ACS[i].b; b[0] = Math.min(b[0], x[0]); b[1] = Math.min(b[1], x[1]); b[2] = Math.max(b[2], x[2]); b[3] = Math.max(b[3], x[3]); });
-  return b; }
+function boxOf(ids) { const b = [1e9, 1e9, -1e9, -1e9];
+  ids.forEach(i => { const x = ACS[i].b; b[0] = Math.min(b[0], x[0]); b[1] = Math.min(b[1], x[1]); b[2] = Math.max(b[2], x[2]); b[3] = Math.max(b[3], x[3]); }); return b; }
 
 // ---------- navigation ----------
-function toMaps() { const c = document.getElementById("crumbs"); if (c.getBoundingClientRect().top < 0 || c.getBoundingClientRect().top > innerHeight * .6) c.scrollIntoView({behavior: RM ? "auto" : "smooth"}); }
-function goIndia() { Object.assign(st, {level:"india", state:null, focus:null, partner:null}); setVB(fit([D.view[0], D.view[1], D.view[0] + D.view[2], D.view[1] + D.view[3]], 0)); update(); }
-function goState(s) { toMaps(); Object.assign(st, {level:"state", state:s, focus:null, partner:null}); setVB(fit(stateBox[s])); update(); }
+function toTop() { const c = $("crumbs"), r = c.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .6) c.scrollIntoView({behavior: RM ? "auto" : "smooth"}); }
+function goIndia() { Object.assign(st, {level: "india", state: null, focus: null, partner: null}); setVB(fit([70, 30, 830, 900], 0)); update(); }
+function goState(s) { toTop(); Object.assign(st, {level: "state", state: s, focus: null, partner: null}); setVB(fit(stateBox[s])); update(); }
 function bestPartner(side, j) {
-  const d = D.scen[side === "L" ? L : R()].d[j], other = side === "L" ? R() : L, cnt = {};
+  const d = D.scen[side === "L" ? L : R].d[j], other = side === "L" ? R : L, cnt = {};
   d.m.forEach(i => { const k = acSeat[other][i]; if (k >= 0) cnt[k] = (cnt[k] || 0) + ACS[i].e; });
   return +Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
 }
 function goSeat(side, j, partner) {
-  const d = D.scen[side === "L" ? L : R()].d[j];
-  toMaps(); Object.assign(st, {level:"seat", state:d.s, focus:{side, j}, partner: partner ?? bestPartner(side, j)});
-  frameSeat(); update();
+  const d = D.scen[side === "L" ? L : R].d[j];
+  toTop(); Object.assign(st, {level: "seat", state: d.s, focus: {side, j}, partner: partner ?? bestPartner(side, j)});
+  const {lj, rj} = pair(); setVB(fit(boxOf([...D.scen[L].d[lj].m, ...D.scen[R].d[rj].m]), .16)); update();
 }
 function pair() { const f = st.focus; return f.side === "L" ? {lj: f.j, rj: st.partner} : {lj: st.partner, rj: f.j}; }
-function frameSeat() { const {lj, rj} = pair(); setVB(fit(boxOf([...D.scen[L].d[lj].m, ...D.scen[R()].d[rj].m]), .12)); }
-
 function onClick(e, m) {
   const t = e.target;
-  if (t.dataset.i !== undefined) {
-    const i = +t.dataset.i, a = ACS[i];
+  if (t.dataset.i !== undefined) { const a = ACS[+t.dataset.i];
     if (st.level === "india" || a.s !== st.state) return goState(a.s);
-    const j = acSeat[sidOf(m)][i]; if (j >= 0) goSeat(m.side, j);
+    const j = acSeat[m.sid][+t.dataset.i]; if (j >= 0) goSeat(m.side, j);
   } else if (t.dataset.state && (st.level === "india" || t.dataset.state !== st.state)) goState(t.dataset.state);
 }
 function onHover(e, m) {
-  const t = e.target;
-  if (t.dataset.i === undefined) { tip.style.display = "none"; return; }
-  const i = +t.dataset.i, a = ACS[i];
-  const dl = D.scen[L].d[acSeat[L][i]], dr = D.scen[R()].d[acSeat[R()][i]];
-  let h = `<b>${a.name}</b> (MLA seat), ${title(a.s)}`;
-  if (st.level === "india") h += `<br>Click to open ${title(a.s)}`;
-  else {
-    const ks = D.keys[a.s], v = a.v, o = v.map((x, k) => k).slice(0, -1).sort((x, y) => v[y] - v[x]);
-    h += `<br>${ks[o[0]]} ${fmt(v[o[0]])} votes · ${ks[o[1]]} ${fmt(v[o[1]])} votes`;
-    h += `<br>MP seat today: ${dl ? dl.name : "none"}<br>MP seat with new lines: ${dr ? dr.name : "none"}`;
-    if (st.level === "state") h += `<br><i>Click to see this MP seat</i>`;
-  }
-  tip.innerHTML = h; tip.style.display = "block";
-  tip.style.left = Math.min(e.clientX + 14, innerWidth - 310) + "px"; tip.style.top = e.clientY + 14 + "px";
+  const t = e.target; if (t.dataset.i === undefined) { tip.style.display = "none"; return; }
+  const i = +t.dataset.i, a = ACS[i], d = D.scen[m.sid].d[acSeat[m.sid][i]];
+  tip.innerHTML = st.level === "india" ? `<b>${title(a.s)}</b>` : st.level === "state" ? `<b>${d ? d.name : title(a.s)}</b>${d ? " MP seat" : ""}` : `<b>${a.name}</b> MLA seat`;
+  tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 290) + "px"; tip.style.top = e.clientY + 14 + "px";
 }
 
-// ---------- compare one MP seat: today vs new lines ----------
+// ---------- one MP seat: 2024 lines against new lines ----------
 function compare() {
-  const {lj, rj} = pair(), dl = D.scen[L].d[lj], dr = D.scen[R()].d[rj];
+  const {lj, rj} = pair(), dl = D.scen[L].d[lj], dr = D.scen[R].d[rj];
   const U = [...new Set([...dl.m, ...dr.m])], ks = D.keys[dl.s], kb = D.keyBloc[dl.s];
   const tot = new Array(ks.length).fill(0); U.forEach(i => ACS[i].v.forEach((v, k) => tot[k] += v));
   const ord = tot.map((v, k) => k).slice(0, -1).sort((a, b) => tot[b] - tot[a]);
-  let A = ord[0], B = ord[1];
-  if (kb[B] === "NDA" && kb[A] !== "NDA") [A, B] = [B, A];
-  const inR = new Set(dr.m), inL = new Set(dl.m);
-  const lead = ids => ids.reduce((s, i) => s + ACS[i].v[A] - ACS[i].v[B], 0);
+  let A = ord[0], B = ord[1]; if (kb[B] === "NDA" && kb[A] !== "NDA") [A, B] = [B, A];
+  const inR = new Set(dr.m), inL = new Set(dl.m), lead = ids => ids.reduce((s, i) => s + ACS[i].v[A] - ACS[i].v[B], 0);
   const out = dl.m.filter(i => !inR.has(i)), inn = dr.m.filter(i => !inL.has(i));
-  return {dl, dr, A, B, la: ks[A], lb: ks[B], ca: blocCol(kb[A]), cb: blocCol(kb[B]), out, inn, moved: new Set([...out, ...inn]),
-    l0: lead(dl.m), lOut: lead(out), lIn: lead(inn), l1: lead(dr.m), lead, inL, inR};
+  return {dl, dr, A, B, la: ks[A], lb: ks[B], ba: kb[A], bb: kb[B], out, inn, moved: new Set([...out, ...inn]), l0: lead(dl.m), l1: lead(dr.m), lead};
 }
+const who = (C, v) => `<span class="${CLS[v >= 0 ? C.ba : C.bb]}">${v >= 0 ? C.la : C.lb} ahead by ${fmt(v)}</span>`;
+const plus = (C, v) => `<span class="${CLS[v >= 0 ? C.ba : C.bb]}">${v >= 0 ? C.la : C.lb} +${fmt(v)}</span>`;
 
 // ---------- painting ----------
-function addText(g, x, y, s, px, weight, fill, dy, w) {
-  const t = document.createElementNS(NS, "text"); t.dataset.w = w; t.setAttribute("x", x); t.setAttribute("y", y); t.textContent = s;
-  t.setAttribute("text-anchor", "middle"); t.dataset.px = px; if (dy) t.dataset.dy = dy;
-  t.setAttribute("font-weight", weight); t.setAttribute("fill", fill); t.setAttribute("stroke", "#fff"); g.appendChild(t);
-}
+function label(m, x, y, s, px, pr, cls) { const t = el("text", {x, y, fill: INK, "data-px": px, "data-pr": pr}, m.gLab); if (cls) t.setAttribute("class", cls); t.textContent = s; }
 function paint(m, C) {
-  const sid = sidOf(m), seats = D.scen[sid].d, a2s = acSeat[sid];
-  m.gMove.textContent = ""; m.gSel.textContent = ""; m.gLab.textContent = "";
+  const seats = D.scen[m.sid].d, a2s = acSeat[m.sid];
+  m.gSel.textContent = ""; m.gLab.textContent = "";
+  m.gSeat.style.display = st.level === "state" ? "" : "none";
   const own = C && new Set((m.side === "L" ? C.dl : C.dr).m);
   for (let i = 0; i < ACS.length; i++) {
-    const p = m.acEls[i], j = a2s[i], d = j >= 0 ? seats[j] : null, a = ACS[i];
-    let fill = d ? seatCol(d) : LAND;
-    if (st.level === "state" && a.s !== st.state) fill = LAND;
-    if (C) {
-      if (a.s !== st.state) fill = LAND;
-      else if (own.has(i) || C.moved.has(i)) { const l = LEANS[i]; fill = LEAN[l.bloc][+l.strong]; }
-      else fill = NEAR;
-    }
-    p.setAttribute("fill", fill);
+    const a = ACS[i], j = a2s[i]; let fill = j >= 0 ? COL[seats[j].bloc] || COL.OTHER : LAND, edge = fill;
+    if (st.level !== "india" && a.s !== st.state) fill = edge = LAND;
+    else if (C) { if (own.has(i) || C.moved.has(i)) { const l = a.v[C.A] - a.v[C.B]; fill = TINT[l >= 0 ? C.ba : C.bb][+own.has(i)]; edge = "#fff"; } else { fill = NEAR; edge = "#fff"; } }
+    m.acEls[i].setAttribute("fill", fill); m.acEls[i].setAttribute("stroke", edge);
   }
   if (C) {
-    C.moved.forEach(i => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", ACS[i].p);
-      p.setAttribute("fill", "url(#stripe)"); p.setAttribute("stroke", "#17202b"); p.setAttribute("stroke-width", ".8");
-      p.style.pointerEvents = "none"; m.gMove.appendChild(p); });
-    const d = m.side === "L" ? C.dl : C.dr;
-    const o = document.createElementNS(NS, "path"); o.setAttribute("d", d.o); o.setAttribute("fill", "none");
-    o.setAttribute("stroke", "#17202b"); o.setAttribute("stroke-width", "3.5"); o.setAttribute("stroke-linejoin", "round");
-    o.style.pointerEvents = "none"; m.gSel.appendChild(o);
-    [...own, ...C.moved].filter((v, k, a) => a.indexOf(v) === k).forEach(i => {
-      const a = ACS[i], l = a.v[C.A] - a.v[C.B], c = a.c, w = Math.min(a.b[2] - a.b[0], a.b[3] - a.b[1]);
-      addText(m.gLab, c[0], c[1], a.name, 12, 600, "#17202b", 0, w); m.gLab.lastChild.dataset.mv = C.moved.has(i) ? 1 : 0;
-      addText(m.gLab, c[0], c[1], `${l >= 0 ? C.la : C.lb} +${short(l)}`, 11.5, 700, l >= 0 ? C.ca : C.cb, 14, w);
-    });
+    el("path", {d: (m.side === "L" ? C.dl : C.dr).o, fill: "none", stroke: INK, "stroke-width": 3.5, "stroke-linejoin": "round", "pointer-events": "none"}, m.gSel);
+    C.moved.forEach(i => el("path", {d: ACS[i].p, fill: "none", stroke: INK, "stroke-width": 1.6, "stroke-dasharray": "4 3", "pointer-events": "none"}, m.gSel));
+    [...new Set([...own, ...C.moved])].forEach(i => label(m, ACS[i].c[0], ACS[i].c[1], ACS[i].name, C.moved.has(i) ? 12.5 : 11, C.moved.has(i) ? 1 : 0));
   } else if (st.level === "state") {
-    const o = document.createElementNS(NS, "path"); o.setAttribute("d", D.states[st.state].path); o.setAttribute("fill", "none");
-    o.setAttribute("stroke", "#17202b"); o.setAttribute("stroke-width", "2"); o.style.pointerEvents = "none"; m.gSel.appendChild(o);
-  }
+    el("path", {d: D.states[st.state].path, fill: "none", stroke: INK, "stroke-width": 1.5, "pointer-events": "none"}, m.gSel);
+    if (m.side === "R") flips(st.state).forEach(x => el("path", {d: x.d.o, fill: "none", stroke: INK, "stroke-width": 2.2, "stroke-linejoin": "round", "pointer-events": "none"}, m.gSel));
+  } else if (m.side === "R") STATES.filter(r => r.d >= 2 && stateMid[r.s]).forEach(r => { const c = stateMid[r.s]; label(m, c[0] / c[2], c[1] / c[2], "+" + r.d, 13, 2, "gain"); });
 }
+function flips(s) { return D.scen[R].d.map((d, j) => ({d, j, o: orig(d)})).filter(x => x.d.s === s && x.o && x.o.bloc !== x.d.bloc); }
 
-// ---------- headers ----------
-function tally(sid, s) {
-  const src = s ? D.scen[sid].states[s] : D.scen[sid].national;
-  const nda = src.NDA || 0, bjp = src.BJP || 0, india = src.INDIA || 0, oth = src.OTHER || 0;
-  return {nda, bjp, ally: nda - bjp, india, oth, tot: nda + india + oth};
-}
-function scoreHead(side) {
-  const sid = side === "L" ? L : R(), s = st.level === "india" ? null : st.state, t = tally(sid, s), base = tally(L, s);
-  let delta = "";
-  if (side === "R") { const k = st.obj === "bjp" ? ["BJP", t.bjp - base.bjp] : ["NDA", t.nda - base.nda];
-    delta = `<span class="delta ${k[1] > 0 ? "pos" : k[1] < 0 ? "neg" : ""}">${k[1] > 0 ? "+" : ""}${k[1]} seats for ${k[0]}</span>`; }
-  const w = n => (100 * n / t.tot) + "%", maj = Math.floor(t.tot / 2) + 1;
-  const passes = t.bjp >= maj ? "BJP alone has more than half" : t.nda >= maj ? "NDA has more than half" : "";
-  return `<div class="score"><span class="big" style="color:${COL.BJP}">NDA ${t.nda}</span><span class="chip">BJP ${t.bjp}</span>
-    <span class="big" style="color:${COL.INDIA}">INDIA ${t.india}</span>${t.oth ? `<span class="chip">Others ${t.oth}</span>` : ""}${delta}</div>
-    <div class="bar"><div style="width:${w(t.bjp)};background:${COL.BJP}"></div><div style="width:${w(t.ally)};background:${COL.ALLY}"></div>
-    <div style="width:${w(t.oth)};background:${COL.OTHER}"></div><div style="width:${w(t.india)};background:${COL.INDIA}"></div>
-    <span class="maj" style="left:calc(${100 * maj / t.tot}% - 1px)"></span></div>
-    <div class="barcap"><span>${s ? title(s) + ": " : ""}${t.tot} MP seats. Black line = half (${maj}).</span><span>${passes}</span></div>`;
-}
-function seatHead(d, C) {
-  const l = C.lead(d.m), win = l >= 0 ? C.la : C.lb;
-  return `<p class="seathead">${d.name}<small>${win} wins by ${fmt(Math.abs(l))} votes</small></p>`;
-}
+// ---------- words and lists ----------
+const sbar = (t, maj) => `<div class="sbar"><i class="n" style="flex:0 0 ${t.n / t.tot * 100}%"></i><i class="o" style="flex:0 0 ${t.o / t.tot * 100}%"></i><i class="i" style="flex:1"></i><b class="l">NDA ${t.n}</b><b class="r">INDIA ${t.i}</b>${maj ? '<span class="maj"></span>' : ""}</div>`;
+const detail = $("detail"), segB = [...$("seg").children];
+function setSeg(a, b) { segB[0].innerHTML = `2024 lines<small>${a}</small>`; segB[1].innerHTML = `New lines<small>${b}</small>`; }
+const rowBtn = (attrs, name, v, d) => `<li><button ${attrs}><span>${name}</span><span class="v">${v}</span><span class="d">${d}</span></button></li>`;
 
-// ---------- the story of one MP seat ----------
-function wfRow(label, sub, from, to, col, max, strong) {
-  const x = v => 50 + 50 * v / max, a = Math.min(x(from), x(to)), b = Math.max(x(from), x(to));
-  const v = strong ? to : to - from, txt = `${v >= 0 ? "+" : "−"}${fmt(Math.abs(v))}`;
-  const right = b > 78;
-  return `<div class="lab"><b>${label}</b><span class="tag">${sub}</span></div>
-    <div class="track"><span class="zero" style="left:50%"></span>
-    <span class="bk" style="left:${a}%;width:${Math.max(b - a, .4)}%;background:${col};${strong ? "" : "opacity:.55;background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(23,32,43,.35) 5px 8px)"}"></span>
-    <span class="val" style="${right ? `right:${100 - a + 1}%` : `left:${b + 1}%`}">${txt}</span></div>`;
+function indiaView() {
+  const a = tally(L), b = tally(R), ch = STATES.filter(r => r.d), same = STATES.filter(r => !r.d);
+  $("answer").textContent = `India: the NDA goes from ${a.n} seats to ${b.n}.`;
+  $("ask").innerHTML = `Where do the ${b.n - a.n} extra seats come from? Tap a state. Or <button id="ex">show me one seat that flips</button>.`;
+  $("headL").innerHTML = sbar(a, true); $("headR").innerHTML = sbar(b, true); setSeg(`NDA ${a.n} of 543`, `NDA ${b.n} of 543`);
+  $("legend").innerHTML = `<span><i style="background:${COL.NDA}"></i>NDA wins the MP seat</span><span><i style="background:${COL.INDIA}"></i>INDIA wins</span><span><i style="background:${COL.OTHER}"></i>Other</span><span><i style="background:${INK}"></i>+11: extra NDA seats in that state</span>`;
+  detail.innerHTML = `<h3>${ch.length} states change</h3><ul class="rows">${ch.map(r => rowBtn(`data-s="${r.s}"`, title(r.s), `${r.a.n} → ${r.b.n} of ${r.a.tot}`, `<span class="cN">+${r.d}</span>`)).join("")}</ul>
+    <details><summary>${same.length} states and territories do not change</summary><ul class="rows">${same.map(r => rowBtn(`data-s="${r.s}"`, title(r.s), `${r.a.n} of ${r.a.tot}`, "0")).join("")}</ul></details>`;
+  $("ex").onclick = example;
 }
-function destNote(C) {
-  const by = {};
-  C.out.forEach(i => { const k = acSeat[R()][i]; (by[k] = by[k] || []).push(i); });
-  return Object.keys(by).map(Number).map(k => {
-    const d = D.scen[R()].d[k], o = origByName[d.s + "|" + baseName(d.name)];
-    const res = o && o.party !== d.party ? `This changes ${d.name} from ${o.party} to ${d.party}.` : `${d.party} still wins ${d.name}.`;
-    return `${by[k].length === 1 ? "1 MLA seat goes" : by[k].length + " MLA seats go"} to <a href="#" data-r="${k}">${d.name}</a>. ${res}`;
-  });
+function stateView() {
+  const s = st.state, a = tally(L, s), b = tally(R, s), d = b.n - a.n;
+  if (!D.scen[L].d.some(x => x.s === s)) {
+    $("answer").textContent = `${title(s)}: not redrawn.`; $("ask").textContent = "We had no reliable map data for this state. Its seats keep their 2024 result.";
+    $("headL").innerHTML = $("headR").innerHTML = ""; setSeg("", ""); $("legend").innerHTML = ""; detail.innerHTML = ""; return; }
+  const fl = flips(s), all = D.scen[R].d.map((x, j) => ({d: x, j})).filter(x => x.d.s === s).sort((x, y) => x.d.name.localeCompare(y.d.name));
+  $("answer").textContent = d ? `${title(s)}: the NDA goes from ${a.n} seats to ${b.n}.` : `${title(s)}: no change. The NDA has ${a.n} of ${a.tot} seats in both maps.`;
+  $("ask").textContent = fl.length ? "Which seats change winner? They have a dark outline on the new map. Tap one." : "Tap a seat to see if its lines moved.";
+  $("headL").innerHTML = sbar(a); $("headR").innerHTML = sbar(b); setSeg(`NDA ${a.n} of ${a.tot}`, `NDA ${b.n} of ${b.tot}`);
+  $("legend").innerHTML = `<span><i style="background:${COL.NDA}"></i>NDA wins the MP seat</span><span><i style="background:${COL.INDIA}"></i>INDIA wins</span><span><i style="background:${COL.OTHER}"></i>Other</span>${fl.length ? `<span><i style="border:2.5px solid ${INK}"></i>Changes winner</span>` : ""}`;
+  detail.innerHTML = (fl.length ? `<h3>${fl.length} seat${fl.length > 1 ? "s" : ""} change winner</h3><ul class="rows">${fl.map(x => rowBtn(`data-j="${x.j}"`, x.d.name, `${pn(x.o.party)} →`, `<span class="${CLS[x.d.bloc] || "cO"}">${pn(x.d.party)}</span>`)).join("")}</ul>` : "") +
+    `<details><summary>All ${all.length} seats with new lines</summary><ul class="rows">${all.map(x => rowBtn(`data-j="${x.j}"`, x.d.name, x.d.same ? "same lines" : "", `<span class="${CLS[x.d.bloc] || "cO"}">${pn(x.d.party)}</span>`)).join("")}</ul></details>`;
 }
-function story(C) {
-  const el = document.getElementById("story");
-  const {dl, dr, out, inn} = C;
-  if (!out.length && !inn.length) {
-    el.innerHTML = `<h3>${dl.name} has the same lines in both maps.</h3><p>Click a seat next to it to see where lines move.</p>`; return; }
-  const w0 = C.l0 >= 0 ? C.la : C.lb, w1 = C.l1 >= 0 ? C.la : C.lb;
-  const head = w0 !== w1 ? `${dl.name} changes from ${w0} to ${w1}. No vote changed.`
-    : `${w1} still wins ${dr.name}, but by ${Math.abs(C.l1) < Math.abs(C.l0) ? "less" : "more"}.`;
-  const why = w0 === w1 && Math.abs(C.l1) < Math.abs(C.l0) ? ` Its extra votes now help a seat next to it.` : "";
-  const dest = destNote(C);
-  const max = Math.max(...[C.l0, C.l0 - C.lOut, C.l1].map(Math.abs)) * 1.18 || 1;
-  el.innerHTML = `<h3>${head}</h3>
-   <p>The new lines take ${nMLA(out.length)} out of this MP seat and put ${inn.length} in.${why} ${dest.join(" ")}</p>
-   <div class="wf">
-     <div></div><div class="axis"><span style="color:${C.cb}">← ${C.lb} ahead</span><span style="color:${C.ca}">${C.la} ahead →</span></div>
-     ${wfRow(`${dl.name} today`, nMLA(dl.m.length), 0, C.l0, C.l0 >= 0 ? C.ca : C.cb, max, true)}
-     ${wfRow(`Take out ${nMLA(out.length)}`, out.map(i => ACS[i].name).join(", "), C.l0, C.l0 - C.lOut, C.lOut >= 0 ? C.cb : C.ca, max)}
-     ${wfRow(`Put in ${nMLA(inn.length)}`, inn.map(i => ACS[i].name).join(", "), C.l0 - C.lOut, C.l1, C.lIn >= 0 ? C.ca : C.cb, max)}
-     ${wfRow(`${dr.name} with new lines`, nMLA(dr.m.length), 0, C.l1, C.l1 >= 0 ? C.ca : C.cb, max, true)}
-   </div>`;
-  el.querySelectorAll("a[data-r]").forEach(a => a.onclick = e => { e.preventDefault(); goSeat("R", +a.dataset.r); });
-}
-
-// ---------- panels under the maps ----------
-const detail = document.getElementById("detail");
-const dot = c => `<span class="dot" style="background:${c}"></span>`;
-const chg = n => n > 0 ? `<span class="pos">+${n}</span>` : n < 0 ? `<span class="neg">${n}</span>` : "0";
-function indiaPanel() {
-  const rows = Object.keys(D.states).map(s => ({s, a: tally(L, s), b: tally(R(), s)})).filter(r => r.a.tot)
-    .map(r => ({...r, dn: r.b.nda - r.a.nda, db: r.b.bjp - r.a.bjp}));
-  const key = st.obj === "bjp" ? "db" : "dn";
-  rows.sort((x, y) => Math.abs(y[key]) - Math.abs(x[key]) || y.a.tot - x.a.tot);
-  const f = t => `${dot(COL.BJP)}${t.nda} <span class="tag">(BJP ${t.bjp})</span> &nbsp;${dot(COL.INDIA)}${t.india}${t.oth ? ` &nbsp;${dot(COL.OTHER)}${t.oth}` : ""}`;
-  detail.innerHTML = `<h3>Which states change the most</h3><p>The biggest changes are at the top. Click a state to look inside.</p>
-  <div class="tw"><table><thead><tr><th>State</th><th>MP seats</th><th>Today: NDA · INDIA · Others</th><th>New lines</th><th>NDA change</th><th>BJP change</th></tr></thead><tbody>
-  ${rows.map(r => `<tr class="click" data-s="${r.s}" tabindex="0"><td>${title(r.s)}</td><td>${r.a.tot}</td><td>${f(r.a)}</td><td>${f(r.b)}</td><td>${chg(r.dn)}</td><td>${chg(r.db)}</td></tr>`).join("")}
-  </tbody></table></div>`;
-  detail.querySelectorAll("tr[data-s]").forEach(tr => { tr.onclick = () => goState(tr.dataset.s); tr.onkeydown = e => { if (e.key === "Enter") goState(tr.dataset.s); }; });
-}
-function seatTotals(d) {
-  const ks = D.keys[d.s], tot = new Array(ks.length).fill(0);
-  d.m.forEach(i => ACS[i].v.forEach((v, k) => tot[k] += v));
-  const order = tot.map((v, k) => k).slice(0, -1).sort((a, b) => tot[b] - tot[a]);
-  return {tot, order, sum: tot.reduce((a, b) => a + b, 0)};
-}
-function statePanel() {
-  const s = st.state, a = tally(L, s), b = tally(R(), s);
-  if (!D.scen[L].d.some(d => d.s === s)) {
-    detail.innerHTML = `<h3>${title(s)}</h3><p>We did not redraw this state. We did not have good map data for it. Its seats keep the 2024 result.</p>`; return; }
-  const list = (sid, side) => D.scen[sid].d.map((d, j) => ({d, j})).filter(x => x.d.s === s).map(({d, j}) => {
-    const t = seatTotals(d), m = (t.tot[t.order[0]] - t.tot[t.order[1]]) / t.sum;
-    let tag = "";
-    if (side === "R") { const o = origByName[s + "|" + baseName(d.name)];
-      tag = d.same ? ' <span class="tag">same lines</span>' : o && o.party !== d.party ? `<span class="flip">was ${o.party}</span>` : ""; }
-    return `<tr class="click" data-side="${side}" data-j="${j}" tabindex="0"><td>${dot(seatCol(d))}${d.name}${tag}</td><td class="l">${d.party}</td><td>${(100 * m).toFixed(1)}%</td></tr>`; }).join("");
-  const dn = b.nda - a.nda;
-  detail.innerHTML = `<h3>${title(s)}: NDA ${a.nda} → ${b.nda}. INDIA ${a.india} → ${b.india}.</h3>
-  <p>${dn ? `Same votes. ${Math.abs(dn)} ${dn > 0 ? "more" : "fewer"} seat${Math.abs(dn) > 1 ? "s" : ""} for the NDA.` : "The new lines do not change the NDA's total here."} A dark tag (<span class="flip" style="margin:0">was …</span>) shows a seat that changes party. Click a seat to see how.</p>
-  <div class="seatlists"><div class="tw"><table><thead><tr><th>MP seats today</th><th class="l">Won by</th><th>Lead</th></tr></thead><tbody>${list(L, "L")}</tbody></table></div>
-  <div class="tw"><table><thead><tr><th>MP seats with new lines</th><th class="l">Won by</th><th>Lead</th></tr></thead><tbody>${list(R(), "R")}</tbody></table></div></div>`;
-  detail.querySelectorAll("tr[data-j]").forEach(tr => { const go = () => goSeat(tr.dataset.side, +tr.dataset.j);
-    tr.onclick = go; tr.onkeydown = e => { if (e.key === "Enter") go(); }; });
-}
-function ledger(C, d, sid) {
-  const other = sid === L ? R() : L, otherSet = sid === L ? C.inR : C.inL;
-  const rows = d.m.slice().sort((x, y) => (otherSet.has(y) - otherSet.has(x)) || ACS[x].n - ACS[y].n).map(i => {
-    const v = ACS[i].v, l = v[C.A] - v[C.B], od = D.scen[other].d[acSeat[other][i]], moved = !otherSet.has(i);
-    return `<tr class="${moved ? "moved" : ""}"><td>${ACS[i].name}</td><td>${fmt(v[C.A])}</td><td>${fmt(v[C.B])}</td>
-      <td style="color:${l >= 0 ? C.ca : C.cb};font-weight:600">${l >= 0 ? C.la : C.lb} +${fmt(Math.abs(l))}</td>
-      <td class="l tag">${moved ? (sid === L ? "moves to " : "comes from ") + (od ? od.name : "none") : "stays"}</td></tr>`; }).join("");
-  const l = C.lead(d.m), ta = d.m.reduce((s, i) => s + ACS[i].v[C.A], 0), tb = d.m.reduce((s, i) => s + ACS[i].v[C.B], 0);
-  return `<h3>${d.name}, ${sid === L ? "today" : "with new lines"}</h3><div class="tw"><table><thead><tr><th>MLA seat</th><th style="color:${C.ca}">${C.la} votes</th><th style="color:${C.cb}">${C.lb} votes</th><th>Lead</th><th class="l"></th></tr></thead>
-  <tbody>${rows}<tr class="total"><td>Total</td><td>${fmt(ta)}</td><td>${fmt(tb)}</td><td style="color:${l >= 0 ? C.ca : C.cb}">${l >= 0 ? C.la : C.lb} +${fmt(Math.abs(l))}</td><td class="l">${l >= 0 ? C.la : C.lb} wins</td></tr></tbody></table></div>`;
-}
-function seatPanel(C) {
-  const f = st.focus, fd = f.side === "L" ? C.dl : C.dr, other = f.side === "L" ? R() : L;
-  const cnt = {}; fd.m.forEach(i => { const k = acSeat[other][i]; if (k >= 0) cnt[k] = (cnt[k] || 0) + 1; });
+function seatView(C) {
+  const {dl, dr, out, inn} = C, w0 = C.l0 >= 0 ? C.la : C.lb, w1 = C.l1 >= 0 ? C.la : C.lb, swap = $("swap");
+  $("headL").innerHTML = `<p class="res">${who(C, C.l0)}</p>`; $("headR").innerHTML = `<p class="res">${who(C, C.l1)}</p>`; setSeg(`${w0} wins`, `${w1} wins`);
+  $("legend").innerHTML = `<span><i style="background:${TINT[C.ba][1]}"></i>${C.la} ahead in this MLA seat</span><span><i style="background:${TINT[C.bb][1]}"></i>${C.lb} ahead</span><span><i style="border:3px solid ${INK}"></i>The MP seat</span><span><i style="border:1.5px dashed ${INK}"></i>MLA seat that moves</span>`;
+  if (!C.moved.size) { $("answer").textContent = `${dl.name}: the same lines in both maps.`; $("ask").textContent = "Nothing moved here. Go back and pick another seat."; swap.hidden = true; detail.innerHTML = ""; return; }
+  $("answer").textContent = w0 !== w1 ? `${dl.name}: ${w0} wins with 2024 lines. ${w1} wins with new lines.` : `${dr.name}: ${w1} still wins, but by ${Math.abs(C.l1) < Math.abs(C.l0) ? "less" : "more"}.`;
+  $("ask").textContent = `${out.length} MLA seat${out.length === 1 ? " goes" : "s go"} out and ${inn.length} come${inn.length === 1 ? "s" : ""} in. No vote changed.` + (w0 === w1 && Math.abs(C.l1) < Math.abs(C.l0) ? " Its spare votes now help a seat next to it." : "");
+  const max = Math.max(Math.abs(C.l0), Math.abs(C.l1)) * 1.15 || 1;
+  const bar = v => { const w = Math.abs(v) / max * 50; return `<div class="meter"><i style="left:${v >= 0 ? 50 : 50 - w}%;width:${w}%;background:${COL[v >= 0 ? C.ba : C.bb]}"></i></div>`; };
+  const mv = (i, dir) => { const a = ACS[i], sid = dir === "out" ? R : L, k = acSeat[sid][i], o = k >= 0 ? D.scen[sid].d[k] : null, l = a.v[C.A] - a.v[C.B];
+    const where = !o ? "" : dir === "out" ? `goes to <button data-r="${k}">${o.name}</button>` : `comes from ${o.name}`;
+    return `<li><span>${dir === "out" ? "Out" : "In"}: ${a.name}<small>${where}</small></span><span class="n">${plus(C, l)}<br>${dir === "out" ? "leaves" : "arrives"}</span></li>`; };
+  swap.hidden = false;
+  swap.innerHTML = `<div class="meters"><span>2024 lines</span>${bar(C.l0)}<span>New lines</span>${bar(C.l1)}<div class="ends"><span>← ${C.lb} ahead</span><span>${C.la} ahead →</span></div></div>
+    <ul class="ledger"><li class="t"><span>${dl.name}, 2024 lines</span><span class="n">${who(C, C.l0)}</span></li>${out.map(i => mv(i, "out")).join("")}${inn.map(i => mv(i, "in")).join("")}
+    <li class="t"><span>${dr.name}, new lines</span><span class="n">${who(C, C.l1)}</span></li></ul>`;
+  swap.querySelectorAll("[data-r]").forEach(b => b.onclick = () => goSeat("R", +b.dataset.r));
+  const f = st.focus, fd = f.side === "L" ? dl : dr, other = f.side === "L" ? R : L, cnt = {};
+  fd.m.forEach(i => { const k = acSeat[other][i]; if (k >= 0) cnt[k] = (cnt[k] || 0) + 1; });
   const parts = Object.keys(cnt).map(Number).sort((a, b) => cnt[b] - cnt[a]);
-  detail.innerHTML = (parts.length > 1 ? `<div class="chips"><span class="ctl-label">${f.side === "L" ? `With new lines, today's ${fd.name} is split into` : `New ${fd.name} is made from`}</span>
-    ${parts.map(k => `<button data-k="${k}" aria-pressed="${k === st.partner}">${D.scen[other].d[k].name} (${cnt[k]})</button>`).join("")}</div>` : "") +
-    `<p>Every MLA seat in this MP seat, with its real 2024 votes. Striped rows move.</p>
-    <div class="grid"><div>${ledger(C, C.dl, L)}</div><div>${ledger(C, C.dr, R())}</div></div>`;
-  detail.querySelectorAll(".chips button").forEach(b => b.onclick = () => { st.partner = +b.dataset.k; frameSeat(); update(); });
+  const tbl = (d, cap) => { const ta = d.m.reduce((s, i) => s + ACS[i].v[C.A], 0), tb = d.m.reduce((s, i) => s + ACS[i].v[C.B], 0);
+    return `<div class="tw"><table><caption>${cap}</caption><thead><tr><th>MLA seat</th><th>${C.la}</th><th>${C.lb}</th><th>Ahead</th></tr></thead><tbody>${d.m.map(i => { const v = ACS[i].v;
+      return `<tr class="${C.moved.has(i) ? "mv" : ""}"><td>${ACS[i].name}${C.moved.has(i) ? " ·moves" : ""}</td><td>${fmt(v[C.A])}</td><td>${fmt(v[C.B])}</td><td>${plus(C, v[C.A] - v[C.B])}</td></tr>`; }).join("")}
+      <tr class="tot"><td>Total</td><td>${fmt(ta)}</td><td>${fmt(tb)}</td><td>${plus(C, ta - tb)}</td></tr></tbody></table></div>`; };
+  detail.innerHTML = (parts.length > 1 ? `<div class="chips"><span>${f.side === "L" ? `Its MLA seats are now in` : `Its MLA seats come from`}</span>${parts.map(k => `<button data-k="${k}" aria-pressed="${k === st.partner}">${D.scen[other].d[k].name}</button>`).join("")}</div>` : "") +
+    `<details><summary>Votes in every MLA seat</summary>${tbl(dl, dl.name + ", 2024 lines")}${tbl(dr, dr.name + ", new lines")}</details>`;
+  detail.querySelectorAll(".chips button").forEach(b => b.onclick = () => goSeat(f.side, f.j, +b.dataset.k));
 }
-
-// ---------- page furniture ----------
 function crumbs(C) {
-  const c = document.getElementById("crumbs"), parts = [];
-  parts.push(st.level === "india" ? `<span class="here">India</span>` : `<button data-go="india">India</button>`);
-  if (st.state) parts.push(`<span class="sep">›</span>` + (st.level === "state" ? `<span class="here">${title(st.state)}</span>` : `<button data-go="state">${title(st.state)}</button>`));
-  if (C) parts.push(`<span class="sep">›</span><span class="here">${C.dl.name}</span>`);
-  if (st.level !== "india") parts.push(`<button class="back" data-go="up">Back</button>`);
-  c.innerHTML = parts.join("");
-  c.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const g = b.dataset.go;
-    if (g === "india" || (g === "up" && st.level === "state")) goIndia(); else goState(st.state); });
-}
-function legend(C) {
-  const el = document.getElementById("legend"), hint = document.getElementById("hint");
-  if (C) {
-    el.innerHTML = `<span><i style="background:${LEAN.NDA[1]}"></i><i style="background:${LEAN.NDA[0]}"></i>MLA seat won by NDA</span>
-      <span><i style="background:${LEAN.INDIA[1]}"></i><i style="background:${LEAN.INDIA[0]}"></i>MLA seat won by INDIA</span><span class="tag">dark = big lead (10% or more)</span>
-      <span><i style="background:none;border:3px solid #17202b"></i>The MP seat</span>
-      <span><i style="background:repeating-linear-gradient(45deg,#e7eaee 0 3px,#6b737d 3px 5.5px);outline:1px solid #17202b"></i>MLA seat that moves</span>
-      <span><i style="background:${NEAR}"></i>Other seats</span>`;
-    hint.textContent = "Both maps show the same MLA seats. Only the thick line moves. Point at a small seat to see its name and votes.";
-  } else {
-    el.innerHTML = Object.entries({BJP:"BJP", ALLY:"NDA partners", INDIA:"INDIA", OTHER:"Others"}).map(([k, v]) => `<span><i style="background:${COL[k]}"></i>${v}</span>`).join("") +
-      `<span><i style="background:${LAND}"></i>Not redrawn (keeps 2024 result)</span>`;
-    hint.textContent = st.level === "india" ? "Each patch of colour is one MP seat. The colour shows who wins it. Click a state to zoom in." : "Click a seat on either map, or in the lists below, to see which MLA seats moved.";
-  }
+  const p = [st.level === "india" ? `<b>India</b>` : `<button data-go="india">India</button>`];
+  if (st.state) p.push(`<span class="sep">›</span>` + (st.level === "state" ? `<b>${title(st.state)}</b>` : `<button data-go="state">${title(st.state)}</button>`));
+  if (C) p.push(`<span class="sep">›</span><b>${C.dl.name}</b>`);
+  if (st.level !== "india") p.push(`<button class="up" data-go="up">Back</button>`);
+  $("crumbs").innerHTML = p.join("");
+  $("crumbs").querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const g = b.dataset.go; if (g === "india" || (g === "up" && st.level === "state")) goIndia(); else goState(st.state); });
 }
 function update() {
   const C = st.level === "seat" ? compare() : null;
-  document.getElementById("titleR").textContent = `New lines (drawn to help ${st.obj === "bjp" ? "the BJP" : "the NDA"})`;
-  document.getElementById("headL").innerHTML = C ? seatHead(C.dl, C) : scoreHead("L");
-  document.getElementById("headR").innerHTML = C ? seatHead(C.dr, C) : scoreHead("R");
-  const sEl = document.getElementById("story"); sEl.style.display = C ? "block" : "none"; if (C) story(C);
-  paint(ML, C); paint(MR, C); applyVB(); crumbs(C); legend(C);
-  if (st.level === "india") indiaPanel(); else if (st.level === "state") statePanel(); else seatPanel(C);
+  if (!C) $("swap").hidden = true;
+  paint(ML, C); paint(MR, C); applyVB(); crumbs(C);
+  if (st.level === "india") indiaView(); else if (st.level === "state") stateView(); else seatView(C);
+  detail.querySelectorAll("button[data-s]").forEach(b => b.onclick = () => goState(b.dataset.s));
+  detail.querySelectorAll("button[data-j]").forEach(b => b.onclick = () => goSeat("R", +b.dataset.j));
 }
 
-// ---------- "show me a seat that changes party": cycles through small swaps that flip a seat ----------
-let exIdx = 0;
-function examples() {
-  const ds = D.scen[R()].d, pick = [];
-  ds.forEach((d, j) => { const o = origByName[d.s + "|" + baseName(d.name)]; if (!o || o.party === d.party) return;
-    const inO = new Set(o.m), moved = d.m.filter(i => !inO.has(i)).length; if (moved && moved <= 3) pick.push({j, d, o, moved}); });
-  pick.sort((a, b) => (b.d.s === "KARNATAKA") - (a.d.s === "KARNATAKA") || a.moved - b.moved || a.d.s.localeCompare(b.d.s));
-  return pick;
+// "show me one seat that flips": small swaps first, Faizabad first of all
+let exIdx = 0, exList = null;
+function example() {
+  if (!exList) { exList = [];
+    D.scen[R].d.forEach((d, j) => { const o = orig(d); if (!o || o.bloc === d.bloc) return; const inO = new Set(o.m), n = d.m.filter(i => !inO.has(i)).length; if (n && n <= 2) exList.push({j, o, n, d}); });
+    exList.sort((a, b) => (b.d.name === "Faizabad") - (a.d.name === "Faizabad") || a.n - b.n || a.d.s.localeCompare(b.d.s)); }
+  if (!exList.length) return goState("UTTAR PRADESH");
+  const e = exList[exIdx++ % exList.length]; goSeat("L", D.scen[L].d.indexOf(e.o), e.j);
 }
-const exBtn = document.getElementById("example");
-exBtn.onclick = () => {
-  const p = examples(); if (!p.length) return goState("UTTAR PRADESH");
-  const e = p[exIdx % p.length]; exIdx++;
-  exBtn.textContent = `Show me another (${(exIdx - 1) % p.length + 1} of ${p.length})`;
-  goSeat("L", D.scen[L].d.indexOf(e.o), e.j);
-};
-document.querySelectorAll("#obj button").forEach(b => b.onclick = () => {
-  document.querySelectorAll("#obj button").forEach(x => x.setAttribute("aria-pressed", x === b)); st.obj = b.dataset.v;
-  exIdx = 0; exBtn.textContent = "Show me a seat that changes party";
-  drawSeatOutlines(MR);
-  if (st.level === "seat") { const f = st.focus; if (f.side === "R") return goState(st.state); return goSeat("L", f.j); }
-  update(); });
+
+// phone: one map at a time
+{ const grid = $("grid"), set = v => { grid.dataset.side = v; segB.forEach(b => b.setAttribute("aria-pressed", b.dataset.s === v)); };
+  segB.forEach(b => b.onclick = () => set(b.dataset.s)); let t0 = null;
+  grid.addEventListener("touchstart", e => { t0 = e.touches[0]; }, {passive: true});
+  grid.addEventListener("touchend", e => { if (!t0) return; const t = e.changedTouches[0], dx = t.clientX - t0.clientX, dy = t.clientY - t0.clientY; t0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) set(dx < 0 ? "R" : "L"); }, {passive: true}); }
+
 addEventListener("keydown", e => { if (e.key === "Escape" && st.level !== "india") (st.level === "seat" ? goState(st.state) : goIndia()); });
-addEventListener("resize", () => { if (st.level === "india") goIndia(); else if (st.level === "state") setVB(fit(stateBox[st.state])); else frameSeat(); });
-drawSeatOutlines(ML); drawSeatOutlines(MR);
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(applyVB, 150); });
 // deep links: #seat=STATE|Seat name  or  #state=STATE
 function fromHash() {
   const h = new URLSearchParams(location.hash.slice(1));
-  if (h.get("seat")) { const j = D.scen[L].d.findIndex(d => d.s + "|" + d.name === h.get("seat")); if (j >= 0) { st.state = D.scen[L].d[j].s; return goSeat("L", j); } }
+  if (h.get("seat")) { const j = D.scen[L].d.findIndex(d => d.s + "|" + d.name === h.get("seat")); if (j >= 0) return goSeat("L", j); }
   if (h.get("state") && stateBox[h.get("state")]) return goState(h.get("state"));
   goIndia();
 }
-fromHash();
-addEventListener("hashchange", fromHash);
+fromHash(); addEventListener("hashchange", fromHash);
 })();
 </script>
-
 </body>
 </html>

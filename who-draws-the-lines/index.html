@@ -338,7 +338,7 @@ footer{margin-top:3rem;padding:1.6rem 1.25rem 3.5rem;border-top:1px solid var(--
   <p class="lead">This is the full map of both sets of lines. Tap a state to look inside. Then tap an MP seat to see which MLA seats moved, with their votes.</p>
   <div class="playbox" id="playbox">
     <button class="go" id="playGo">Open the full map</button>
-    <p class="note" style="text-align:center">About 4 MB. It has every MLA seat in India.</p>
+    <p class="note" style="text-align:center">About 3 MB. It has every MLA seat in India.</p>
   </div>
 </div></section>
 
@@ -515,8 +515,9 @@ function compare(root, labels) {
   set("a");
 }
 const M = S.maps;
-function seatMap(svg, seats, sw) { const g = el("g", {stroke: "#fffdf8", "stroke-width": sw, "pointer-events": "none"}, svg);
-  seats.forEach(d => el("path", {d: d[2], fill: COL[d[1]]}, g)); }
+// sw 0: no seat outlines (calm India map); else thin light outlines
+function seatMap(svg, seats, sw) { const g = el("g", {"stroke-width": sw || .5, "pointer-events": "none"}, svg);
+  seats.forEach(d => el("path", {d: d[2], fill: COL[d[1]], stroke: sw ? "#fffdf8" : COL[d[1]]}, g)); }
 
 // ---- 3 one state ----
 {
@@ -537,8 +538,8 @@ function seatMap(svg, seats, sw) { const g = el("g", {stroke: "#fffdf8", "stroke
   ["a", "b"].forEach(k => { const pane = root.querySelector(".pane." + k), svg = pane.querySelector("svg");
     svg.setAttribute("viewBox", "40 20 800 900");
     const land = el("g", {fill: "#e6e0d4"}, svg); M.snames.forEach(s => el("path", {d: M.outline[s]}, land));
-    seatMap(svg, M.india[k], .35);
-    const top = el("g", {fill: "transparent", stroke: "#1a1a2e", "stroke-width": .6}, svg);
+    seatMap(svg, M.india[k], 0);
+    const top = el("g", {fill: "transparent", stroke: "#fffdf8", "stroke-width": 1}, svg);
     M.snames.forEach(s => { const p = el("path", {d: M.outline[s], class: "st"}, top); p.onclick = () => pick(s); outl[k][s] = p; });
     pane.querySelector(".bar").innerHTML = natBar(k === "a" ? "today" : "nda_map") + `<p class="sbarNote">dashed line: 272, a majority</p>`; });
   compare(root, [`2024 lines<small>NDA ${N.NDA.today} of 543</small>`, `New lines<small>NDA ${N.NDA.nda_map} of 543</small>`]);
@@ -548,8 +549,8 @@ function seatMap(svg, seats, sw) { const g = el("g", {stroke: "#fffdf8", "stroke
   const chips = [...$("stChips").children]; chips.forEach(c => c.onclick = () => pick(c.dataset.s));
   function pick(s) {
     const r = rows[s]; if (!r) return;
-    if (sel) ["a", "b"].forEach(k => outl[k][sel].setAttribute("stroke-width", .6));
-    sel = s; ["a", "b"].forEach(k => { const p = outl[k][s]; p.setAttribute("stroke-width", 2.6); p.parentNode.appendChild(p); });
+    if (sel) ["a", "b"].forEach(k => { outl[k][sel].setAttribute("stroke-width", 1); outl[k][sel].setAttribute("stroke", "#fffdf8"); });
+    sel = s; ["a", "b"].forEach(k => { const p = outl[k][s]; p.setAttribute("stroke-width", 2.6); p.setAttribute("stroke", "#1a1a2e"); p.parentNode.appendChild(p); });
     chips.forEach(c => c.setAttribute("aria-pressed", c.dataset.s === s));
     const d = r.drawn - r.today;
     const tail = d > 0 ? (r.lo !== undefined ? ` Fair maps give ${r.lo === r.hi ? r.lo : r.lo + " to " + r.hi}.` : "")
