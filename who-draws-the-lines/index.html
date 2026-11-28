@@ -55,7 +55,7 @@ sup a{font-family:var(--mono);font-size:.68rem;text-decoration:none;color:var(--
 .bar-top .home{font-family:var(--mono);font-size:.72rem;color:var(--mute);text-decoration:none}
 
 /* hero */
-.hero{padding:2.6rem 0 1.6rem}
+.hero{padding-top:2.6rem;padding-bottom:1.6rem}
 h1{font-family:var(--serif);font-size:3.6rem;line-height:1.02;letter-spacing:-.02em;margin:0 0 1rem}
 .dek{font-size:1.22rem;line-height:1.5;color:var(--ink2);margin:0 0 1.4rem}
 .dek b{color:var(--ink)}
@@ -153,6 +153,9 @@ svg path{vector-effect:non-scaling-stroke}
 .pill{font-family:var(--mono);font-style:normal;font-size:.72rem;padding:.3rem .6rem;border-radius:99px;border:1.5px solid var(--rule);color:var(--mute);background:#fff;min-width:5.8rem;text-align:center;transition:all .3s}
 .pill.open{border-color:var(--ndaD);background:var(--nda);color:#fff}
 
+.playbox{margin:1.2rem 0 2rem;background:var(--card);border:1px solid var(--rule);padding:1.2rem}
+.playbox iframe{display:block;width:100%;border:0;min-height:700px}
+.playbox.on{padding:.9rem}
 /* close */
 .asks{list-style:none;margin:1rem 0;padding:0;max-width:640px}
 .asks li{padding:.7rem 0;border-top:1px solid var(--rule)}
@@ -174,7 +177,7 @@ footer{margin-top:3rem;padding:1.6rem 1.25rem 3.5rem;border-top:1px solid var(--
   html{font-size:16px}
   h1{font-size:2.6rem}
   h2{font-size:1.7rem}
-  .hero{padding:1.8rem 0 1.2rem}
+  .hero{padding-top:1.8rem;padding-bottom:1.2rem}
   .stage{padding-top:2.2rem}
   .two{grid-template-columns:minmax(0,1fr);gap:1rem}
   .panel{padding:.9rem;margin-left:-.4rem;margin-right:-.4rem}
@@ -212,6 +215,7 @@ footer{margin-top:3rem;padding:1.6rem 1.25rem 3.5rem;border-top:1px solid var(--
     <li><a href="#s3"><b>3</b>One state</a></li>
     <li><a href="#s4"><b>4</b>India</a></li>
     <li><a href="#s5"><b>5</b>2029</a></li>
+    <li><a href="#play">Full map</a></li>
   </ol>
 </nav>
 
@@ -327,6 +331,17 @@ footer{margin-top:3rem;padding:1.6rem 1.25rem 3.5rem;border-top:1px solid var(--
   <p class="take">We tested one choice. We did not test the other four. More choices do not mean misuse. They mean there is more to check.</p>
 </div></section>
 
+<!-- play -->
+<section class="stage" id="play"><div class="wrap">
+  <p class="stepno">Your turn</p>
+  <h2>Open any state. Open any seat.</h2>
+  <p class="lead">This is the full map of both sets of lines. Tap a state to look inside. Then tap an MP seat to see which MLA seats moved, with their votes.</p>
+  <div class="playbox" id="playbox">
+    <button class="go" id="playGo">Open the full map</button>
+    <p class="note" style="text-align:center">About 4 MB. It has every MLA seat in India.</p>
+  </div>
+</div></section>
+
 <!-- close -->
 <section class="stage"><div class="wrap">
   <h2>What keeps the lines fair</h2>
@@ -338,7 +353,7 @@ footer{margin-top:3rem;padding:1.6rem 1.25rem 3.5rem;border-top:1px solid var(--
   </ul>
   <p class="lead">These checks protect every party. The side that draws the lines this time may not draw them next time.</p>
   <div class="cta">
-    <a class="main" href="explorer/">See all 543 seats, state by state</a>
+    <a class="main" href="#play">Back to the full map</a>
     <a href="/delimitation-bill-explainer/">How seats are shared between states</a>
   </div>
 
@@ -539,7 +554,7 @@ function seatMap(svg, seats, sw) { const g = el("g", {stroke: "#fffdf8", "stroke
     const d = r.drawn - r.today;
     const tail = d > 0 ? (r.lo !== undefined ? ` Fair maps give ${r.lo === r.hi ? r.lo : r.lo + " to " + r.hi}.` : "")
       : r.today === 0 ? " Lines cannot help a side that has few votes. They can only rearrange votes it already has." : " No change here.";
-    $("stOut").innerHTML = `<b>${nice(r.name)}:</b> NDA ${r.today} → <b class="cN">${r.drawn}</b> of ${r.seats} seats.${tail} <a href="explorer/#state=${encodeURIComponent(s)}">See its seats</a>`;
+    $("stOut").innerHTML = `<b>${nice(r.name)}:</b> NDA ${r.today} → <b class="cN">${r.drawn}</b> of ${r.seats} seats.${tail} <a href="#play" data-play="state=${encodeURIComponent(s)}">See its seats</a>`;
   }
   $("inTake").textContent = `India: the NDA goes from ${N.NDA.today} seats to ${N.NDA.nda_map}. That is ${gain} more seats, and not one vote changed.`;
   $("fairSub").textContent = `We also drew 112,000 maps that never look at votes. 90 in 100 of them give the NDA ${N.NDA.lo} to ${N.NDA.hi} seats. The drawn map gives ${N.NDA.nda_map}.`;
@@ -563,6 +578,22 @@ function fair() {
   txt(svg, X(d.nda_map), y + 30, "drawn map", {"text-anchor": "middle", "font-size": 11, fill: "#b4561c"});
 }
 fair(); let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(fair, 150); });
+
+// ---- full map (the explorer, loaded when asked or when near on a wide screen) ----
+{
+  const box = $("playbox"); let fr = null;
+  function openPlay(hash) {
+    const src = "explorer/index.html?embed=1" + (hash ? "#" + hash : "");
+    if (!fr) { box.textContent = ""; box.classList.add("on"); fr = document.createElement("iframe"); fr.title = "Full map: every state and seat"; fr.src = src; box.appendChild(fr); }
+    else if (hash) fr.contentWindow.location.replace(new URL(src, location.href).href);
+  }
+  $("playGo").onclick = () => openPlay();
+  addEventListener("message", e => { if (fr && e.source === fr.contentWindow && e.data && e.data.wdlH) fr.style.height = e.data.wdlH + 4 + "px"; });
+  document.addEventListener("click", e => { const a = e.target.closest("[data-play]"); if (a) openPlay(a.dataset.play); });
+  const slow = navigator.connection && navigator.connection.saveData;
+  if (matchMedia("(min-width:761px)").matches && !slow)
+    new IntersectionObserver((es, io) => { if (es.some(x => x.isIntersecting)) { io.disconnect(); openPlay(); } }, {rootMargin: "900px"}).observe(box);
+}
 
 // ---- 5 levers ----
 {
