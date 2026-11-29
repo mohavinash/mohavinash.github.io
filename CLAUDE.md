@@ -87,7 +87,7 @@ Notes:
 
 ### Who Draws the Lines? (delimitation)
 
-`who-draws-the-lines/` (story) and `who-draws-the-lines/explorer/` (seat explorer, ~16 MB `data.js`) are generated in the simulation repo. **Never edit them here**; publish by copying:
+`who-draws-the-lines/` (story) and `who-draws-the-lines/explorer/` (seat explorer, ~10 MB `data.js`) are generated in the simulation repo. **Never edit them here**; publish by copying:
 
 ```bash
 cd "/Users/avinash/AICodeLab/Explainers/delimitation/real-election-simulation"
